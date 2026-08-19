@@ -46,6 +46,11 @@ import {
 import {
   createGist, fitsGistLimit, GistError, gistErrorCode, parseGistId, readGist, resolveGistTokenSource, updateGist, verifyGistToken,
 } from './gist.ts'
+import {
+  agnesApiKey, AGNES_POLL_TIMEOUT_MS, AGNES_TIMEOUT_MS, clearAgnesSessionKey,
+  createAgnesVideo, generateAgnesImage, getAgnesVideo, MAX_AGNES_BODY_BYTES,
+  normalizeAgnesImageInput, normalizeAgnesVideoInput, setAgnesSessionKey,
+} from './agnes.ts'
 
 export type { LoaderEntry } from './themes.ts'
 export type { UpdateStatus } from './updates.ts'
@@ -1858,6 +1863,191 @@ export function mountMarketRoutes(
           host.logger?.warn(`[dsh-market] install failed: ${message}`)
           logEvent('error', 'install', `route error: ${message}`)
           sendJson(response, 500, { error: message })
+        }
+      },
+    }),
+
+    // ---- Agnes AI (image + video generation; all on the same
+    // /dsh-market/agnes/* door) --------------------------------------------
+    // The API key never leaves the server: the browser posts it to the key
+    // route, which keeps it in process memory (never disk, never browser
+    // storage), or the operator sets DSH_AGNES_API_KEY. The status route
+    // only ever answers WHERE a key came from, never the key itself.
+    //
+    // Video generation is an async task API: /video creates the task, and
+    // /video/result answers status polls (the client polls until the task
+    // completes or fails).
+
+    host.webServer.register({
+      kind: 'exact',
+      path: '/dsh-market/agnes/status',
+      handler: (request, response) => {
+        if (request.method !== 'GET') {
+          response.writeHead(405, { allow: 'GET' })
+          response.end()
+          return
+        }
+        const { key, source } = agnesApiKey(undefined)
+        sendJson(response, 200, { configured: key !== null, source })
+      },
+    }),
+
+    host.webServer.register({
+      kind: 'exact',
+      path: '/dsh-market/agnes/key',
+      handler: async (request, response) => {
+        if (request.method !== 'POST') {
+          response.writeHead(405, { allow: 'POST' })
+          response.end()
+          return
+        }
+        if (!sameOrigin(request)) {
+          sendJson(response, 403, { error: 'untrusted origin' })
+          return
+        }
+        try {
+          const body = (await readJsonBody(request)) as { apiKey?: unknown } | null
+          const apiKey = typeof body?.apiKey === 'string' ? body.apiKey : ''
+          if (apiKey.trim() === '') {
+            clearAgnesSessionKey()
+            // Clearing the session key reveals what remains configured.
+            const remaining = agnesApiKey(undefined)
+            sendJson(response, 200, { ok: true, source: remaining.source })
+          } else {
+            setAgnesSessionKey(apiKey)
+            sendJson(response, 200, { ok: true, source: 'session' })
+          }
+        } catch (error) {
+          sendJson(response, 400, { error: error instanceof Error ? error.message : String(error) })
+        }
+      },
+    }),
+
+    host.webServer.register({
+      kind: 'exact',
+      path: '/dsh-market/agnes/generate',
+      handler: async (request, response) => {
+        if (request.method !== 'POST') {
+          response.writeHead(405, { allow: 'POST' })
+          response.end()
+          return
+        }
+        if (!sameOrigin(request)) {
+          sendJson(response, 403, { error: 'untrusted origin' })
+          return
+        }
+        // Image generation may take tens of seconds; the docs recommend a
+        // 60s-360s window, so the route aborts at AGNES_TIMEOUT_MS instead of
+        // letting the browser's own (much shorter) read timeout invent a
+        // failure message.
+        const controller = new AbortController()
+        const timer = setTimeout(() => controller.abort(), AGNES_TIMEOUT_MS)
+        try {
+          const body = await readJsonBody(request, MAX_AGNES_BODY_BYTES)
+          const input = normalizeAgnesImageInput(body)
+          // Keys passed per request are accepted, but the normal flow is the
+          // session/env key — this keeps the browser's fetch free of the
+          // credential entirely.
+          const apiKeyInput = typeof (body as Record<string, unknown>).apiKey === 'string'
+            ? (body as { apiKey?: string }).apiKey
+            : undefined
+          const { key, source } = agnesApiKey(apiKeyInput)
+          if (key === null) {
+            sendJson(response, 402, {
+              ok: false,
+              error: 'no Agnes API key — set DSH_AGNES_API_KEY on the host, or enter a key in this tab / 未配置 Agnes API Key：请在宿主机设置 DSH_AGNES_API_KEY，或在本页输入 Key',
+            })
+            return
+          }
+          const output = await generateAgnesImage(key, input, controller.signal)
+          sendJson(response, 200, { ok: true, source, ...output })
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error)
+          logEvent('error', 'agnes', `generation failed: ${message}`)
+          sendJson(response, 400, { ok: false, error: message })
+        } finally {
+          clearTimeout(timer)
+        }
+      },
+    }),
+
+    host.webServer.register({
+      kind: 'exact',
+      path: '/dsh-market/agnes/video',
+      handler: async (request, response) => {
+        if (request.method !== 'POST') {
+          response.writeHead(405, { allow: 'POST' })
+          response.end()
+          return
+        }
+        if (!sameOrigin(request)) {
+          sendJson(response, 403, { error: 'untrusted origin' })
+          return
+        }
+        // Task creation is a quick exchange — the long-running generation
+        // itself happens server-side afterwards, so only this call is
+        // time-boxed.
+        const controller = new AbortController()
+        const timer = setTimeout(() => controller.abort(), AGNES_TIMEOUT_MS)
+        try {
+          const body = await readJsonBody(request, MAX_AGNES_BODY_BYTES)
+          const input = normalizeAgnesVideoInput(body)
+          const apiKeyInput = typeof (body as Record<string, unknown>).apiKey === 'string'
+            ? (body as { apiKey?: string }).apiKey
+            : undefined
+          const { key, source } = agnesApiKey(apiKeyInput)
+          if (key === null) {
+            sendJson(response, 402, {
+              ok: false,
+              error: 'no Agnes API key — set DSH_AGNES_API_KEY on the host, or enter a key in this tab / 未配置 Agnes API Key：请在宿主机设置 DSH_AGNES_API_KEY，或在本页输入 Key',
+            })
+            return
+          }
+          const task = await createAgnesVideo(key, input, controller.signal)
+          sendJson(response, 200, { ok: true, source, task })
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error)
+          logEvent('error', 'agnes', `video task creation failed: ${message}`)
+          sendJson(response, 400, { ok: false, error: message })
+        } finally {
+          clearTimeout(timer)
+        }
+      },
+    }),
+
+    host.webServer.register({
+      kind: 'exact',
+      path: '/dsh-market/agnes/video/result',
+      handler: async (request, response) => {
+        if (request.method !== 'GET') {
+          response.writeHead(405, { allow: 'GET' })
+          response.end()
+          return
+        }
+        const videoId = new URL(request.url ?? '', 'http://localhost').searchParams.get('videoId')
+        if (videoId === null || videoId.trim() === '') {
+          sendJson(response, 400, { ok: false, error: 'videoId is required / 需要 videoId' })
+          return
+        }
+        const controller = new AbortController()
+        const timer = setTimeout(() => controller.abort(), AGNES_POLL_TIMEOUT_MS)
+        try {
+          const { key, source } = agnesApiKey(undefined)
+          if (key === null) {
+            sendJson(response, 402, {
+              ok: false,
+              error: 'no Agnes API key — set DSH_AGNES_API_KEY on the host, or enter a key in this tab / 未配置 Agnes API Key：请在宿主机设置 DSH_AGNES_API_KEY，或在本页输入 Key',
+            })
+            return
+          }
+          const { task, url } = await getAgnesVideo(key, videoId.trim(), controller.signal)
+          sendJson(response, 200, { ok: true, source, task, url })
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error)
+          logEvent('error', 'agnes', `video poll failed: ${message}`)
+          sendJson(response, 400, { ok: false, error: message })
+        } finally {
+          clearTimeout(timer)
         }
       },
     }),

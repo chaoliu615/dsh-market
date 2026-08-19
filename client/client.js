@@ -336,7 +336,68 @@ window.__ModuleLoader__.load({ id: "dshmarket", factory: (require) => {
 			diagOkAll: "一切正常：未发现冲突、依赖或顺序问题",
 			marketNoToggle: "市场自身不能停用",
 			hostDependencyWarning: "插件在 dependencies 中声明了已知的 DSH 共享宿主包，可能遮蔽宿主版本（仅依据清单，未确认运行时重复）：",
-			hostDependencyMore: "另有 {0} 条，已省略"
+			hostDependencyMore: "另有 {0} 条，已省略",
+			agnesNav: "Agnes AI",
+			agnesDesc: "用 agnes-image-2.1-flash 生成图像（文生图、图生图、多图合成），用 agnes-video-v2.0 生成视频（文生视频、图生视频、关键帧动画）。",
+			agnesKeyLabel: "API Key",
+			agnesKeyPh: "粘贴 Agnes API Key（仅保存在本会话内存）",
+			agnesKeySave: "保存",
+			agnesKeyClear: "清除",
+			agnesKeyHint: "Key 只在当前进程中保存，重启后需重新输入；也可以直接在宿主机设置环境变量 DSH_AGNES_API_KEY，这样无需每次输入。Key 绝不写入磁盘或浏览器存储。",
+			agnesKeyStateEnv: "已配置（环境变量 DSH_AGNES_API_KEY）",
+			agnesKeyStateSession: "已配置（本会话）",
+			agnesKeyStateNone: "未配置",
+			agnesKeySaved: "已保存（本会话）",
+			agnesKeyCleared: "已清除",
+			agnesModeT2i: "文生图",
+			agnesModeI2i: "图生图",
+			agnesModeMulti: "多图合成",
+			agnesModeT2iHint: "输入提示词，从零生成一张图像。",
+			agnesModeI2iHint: "基于一张输入图像转换或编辑，尽量保留原构图。",
+			agnesModeMultiHint: "上传多张参考图，组合生成一张新图像。",
+			agnesPromptPh: "描述想生成的画面：主体 + 场景 + 风格 + 光照 + 构图…",
+			agnesSize: "尺寸",
+			agnesRatio: "宽高比",
+			agnesSizeHint: "推荐使用 1K/2K/3K/4K 档位并配合宽高比，例如 2K + 16:9。",
+			agnesAddImage: "添加图像",
+			agnesRemoveImage: "移除",
+			agnesImageMax: "最多 {0} 张输入图像",
+			agnesImageTooLarge: "图像过大（上限 8 MB/张）",
+			agnesImageNeed: "图生图需要至少 1 张输入图像",
+			agnesImageNeedMulti: "多图合成需要至少 2 张输入图像",
+			agnesGenerate: "生成图像",
+			agnesGenerating: "正在生成…",
+			agnesGeneratingHint: "生成可能需要几十秒，请耐心等待",
+			agnesOpenOriginal: "打开原图",
+			agnesDownload: "下载",
+			agnesFailed: "生成失败",
+			agnesModeGroupImage: "图像",
+			agnesModeGroupVideo: "视频",
+			agnesModeT2v: "文生视频",
+			agnesModeI2v: "图生视频",
+			agnesModeKeyframes: "关键帧动画",
+			agnesModeT2vHint: "用文本提示词生成一段视频。",
+			agnesModeI2vHint: "将一张静态图片变成动态视频；需要可公开访问的图片链接。",
+			agnesModeKeyframesHint: "在 2-4 张关键帧图片之间生成平滑过渡。",
+			agnesVideoDuration: "时长",
+			agnesVideoResolution: "分辨率",
+			agnesVideoSizeHint: "API 会自动映射到最近的标准档位（480p/720p/1080p）。",
+			agnesVideoImageUrlPh: "粘贴图片 URL（需可公开访问）",
+			agnesVideoKeyframePh: "关键帧图片 URL（需可公开访问）",
+			agnesVideoUrlHint: "图生视频与关键帧动画需要可公开访问的图片链接（不支持本地文件）。",
+			agnesVideoAddKeyframe: "添加关键帧",
+			agnesVideoKeyframesMax: "最多 {0} 张关键帧",
+			agnesVideoNegativePh: "反向提示词（可选）：描述要避免的内容…",
+			agnesVideoImageNeed: "图生视频需要 1 张输入图片",
+			agnesVideoKeyframesNeed: "关键帧动画需要至少 2 张关键帧图片",
+			agnesVideoGenerate: "生成视频",
+			agnesVideoCreating: "正在创建任务…",
+			agnesVideoGenerating: "视频生成中…",
+			agnesVideoPolling: "生成进度 {0}%",
+			agnesVideoOpen: "打开原视频",
+			agnesVideoDownload: "下载视频",
+			agnesVideoFailed: "视频生成失败",
+			agnesVideoTimedOut: "轮询超时（30 分钟）。任务可能仍在服务端进行，请稍后重试。"
 		};
 		const en = {
 			nav: "Plugin Market",
@@ -642,8 +703,875 @@ window.__ModuleLoader__.load({ id: "dshmarket", factory: (require) => {
 			diagOkAll: "All good: no conflict, dependency or ordering issues found",
 			marketNoToggle: "The market itself cannot be disabled",
 			hostDependencyWarning: "A plugin lists known shared DSH host packages in dependencies. This may shadow the host version; the check is manifest-only and does not confirm a duplicate runtime instance:",
-			hostDependencyMore: "{0} more finding(s) omitted"
+			hostDependencyMore: "{0} more finding(s) omitted",
+			agnesNav: "Agnes AI",
+			agnesDesc: "Generate images with agnes-image-2.1-flash (text-to-image, image-to-image, multi-image) and videos with agnes-video-v2.0 (text-to-video, image-to-video, keyframes).",
+			agnesKeyLabel: "API Key",
+			agnesKeyPh: "Paste your Agnes API Key (session memory only)",
+			agnesKeySave: "Save",
+			agnesKeyClear: "Clear",
+			agnesKeyHint: "The key lives in the current process only and must be re-entered after a restart; alternatively set the DSH_AGNES_API_KEY environment variable on the host so it never needs typing. The key is never written to disk or browser storage.",
+			agnesKeyStateEnv: "Configured (DSH_AGNES_API_KEY env var)",
+			agnesKeyStateSession: "Configured (this session)",
+			agnesKeyStateNone: "Not configured",
+			agnesKeySaved: "Saved (this session)",
+			agnesKeyCleared: "Cleared",
+			agnesModeT2i: "Text-to-image",
+			agnesModeI2i: "Image-to-image",
+			agnesModeMulti: "Multi-image",
+			agnesModeT2iHint: "Describe an image and generate it from scratch.",
+			agnesModeI2iHint: "Edit or restyle one input image; the original composition is preserved as much as possible.",
+			agnesModeMultiHint: "Upload several reference images and combine them into one new image.",
+			agnesPromptPh: "Describe the picture: subject + scene + style + lighting + composition…",
+			agnesSize: "Size",
+			agnesRatio: "Ratio",
+			agnesSizeHint: "Use a tier (1K/2K/3K/4K) with a ratio, e.g. 2K + 16:9.",
+			agnesAddImage: "Add image",
+			agnesRemoveImage: "Remove",
+			agnesImageMax: "Up to {0} input images",
+			agnesImageTooLarge: "Image too large (8 MB each)",
+			agnesImageNeed: "Image-to-image needs at least 1 input image",
+			agnesImageNeedMulti: "Multi-image needs at least 2 input images",
+			agnesGenerate: "Generate",
+			agnesGenerating: "Generating…",
+			agnesGeneratingHint: "Generation can take a while — please be patient",
+			agnesOpenOriginal: "Open original",
+			agnesDownload: "Download",
+			agnesFailed: "Generation failed",
+			agnesModeGroupImage: "Images",
+			agnesModeGroupVideo: "Videos",
+			agnesModeT2v: "Text-to-video",
+			agnesModeI2v: "Image-to-video",
+			agnesModeKeyframes: "Keyframes",
+			agnesModeT2vHint: "Generate a video from a text prompt.",
+			agnesModeI2vHint: "Animate a still image into a video; needs a publicly accessible image URL.",
+			agnesModeKeyframesHint: "Generate a smooth transition between 2-4 keyframe images.",
+			agnesVideoDuration: "Duration",
+			agnesVideoResolution: "Resolution",
+			agnesVideoSizeHint: "The API maps your choice to the nearest standard tier (480p/720p/1080p).",
+			agnesVideoImageUrlPh: "Paste a publicly accessible image URL",
+			agnesVideoKeyframePh: "Keyframe image URL (publicly accessible)",
+			agnesVideoUrlHint: "Image-to-video and keyframes need publicly accessible image URLs (local files are not supported).",
+			agnesVideoAddKeyframe: "Add keyframe",
+			agnesVideoKeyframesMax: "Up to {0} keyframes",
+			agnesVideoNegativePh: "Negative prompt (optional): describe what to avoid…",
+			agnesVideoImageNeed: "Image-to-video needs 1 input image",
+			agnesVideoKeyframesNeed: "Keyframes need at least 2 keyframe images",
+			agnesVideoGenerate: "Generate video",
+			agnesVideoCreating: "Creating task…",
+			agnesVideoGenerating: "Generating video…",
+			agnesVideoPolling: "Progress {0}%",
+			agnesVideoOpen: "Open video",
+			agnesVideoDownload: "Download",
+			agnesVideoFailed: "Video generation failed",
+			agnesVideoTimedOut: "Polling timed out (30 min). The task may still run server-side; try again later."
 		};
+		//#endregion
+		//#region \0dsh-css:src/client/Market.module.css.mjs
+		const css = ".T6a3_a_root{min-width:0;height:100%;color:var(--dsw-alias-label-primary,#1f2328);flex-direction:column;display:flex;position:relative}.T6a3_a_head{flex-direction:column;gap:12px;padding:4px 4px 12px;display:flex}.T6a3_a_title{margin:0;font-size:16px;font-weight:500;line-height:24px}.T6a3_a_sub{color:var(--dsw-alias-label-tertiary,#8b93a1);align-items:center;gap:8px;margin:0;font-size:14px;line-height:22px;display:flex}.T6a3_a_tabs{border-bottom:1px solid var(--dsw-alias-border-l2,#e5e7eb);align-items:flex-end;gap:2px;display:flex}.T6a3_a_tab{font:inherit;color:var(--dsw-alias-label-secondary,#6b7280);cursor:pointer;white-space:nowrap;background:0 0;border:none;border-bottom:2px solid #0000;padding:7px 12px;font-size:13px}.T6a3_a_tab.T6a3_a_on{color:var(--dsw-alias-brand-primary,#4f6ef7);border-bottom-color:var(--dsw-alias-brand-primary,#4f6ef7);font-weight:600}.T6a3_a_banner{background:var(--dsw-alias-bg-layer-2,#fdf3e3);border:1px solid var(--dsw-alias-border-l2,#f3e3c3);border-radius:8px;align-items:center;gap:8px;margin:0;padding:8px 12px;font-size:12px;display:flex}.T6a3_a_bannerIcon{color:var(--dsw-alias-label-secondary,#6b7280);flex-shrink:0}.T6a3_a_bannerHint{color:var(--dsw-alias-label-tertiary,#8b93a1);cursor:help;display:inline-flex}.T6a3_a_body{flex:1;padding:12px 4px 24px;overflow-x:hidden;overflow-y:auto}.T6a3_a_cats{z-index:5;background:var(--dsw-alias-bg-layer-2,#f7f8fa);margin:0 -4px 2px;padding:12px 4px 4px;position:sticky;top:-1px}.T6a3_a_cats:before{content:\"\";background:inherit;pointer-events:none;height:14px;position:absolute;bottom:100%;left:0;right:0}.T6a3_a_catsRow{align-items:flex-start;gap:8px;display:flex;position:relative}.T6a3_a_star{color:var(--dsw-alias-label-secondary,#9ca3af);font-size:11px}.T6a3_a_top{z-index:20;display:inline-flex;position:absolute;bottom:18px;right:18px}.T6a3_a_topBtn{border-radius:99px;width:38px;height:38px;padding:0}.T6a3_a_tag{border:1px solid var(--dsw-alias-border-l3,#d9dde3);color:var(--dsw-alias-label-secondary,#6b7280);border-radius:4px;flex-shrink:0;padding:1px 6px;font-size:11px;line-height:16px}.T6a3_a_okState{color:var(--dsw-alias-state-success-primary,#16a34a);white-space:nowrap;font-size:12px;font-weight:600}.T6a3_a_catsWrap{flex-wrap:wrap;flex:1;align-items:center;gap:6px;min-width:0;display:flex}.T6a3_a_catsCollapsed{max-height:62px;overflow:hidden}.T6a3_a_catsToggle.T6a3_a_catsToggle{height:26px;min-height:26px;color:var(--dsw-alias-label-secondary,#6b7280);padding:0 6px}.T6a3_a_shots{-webkit-overflow-scrolling:touch;scrollbar-width:thin;gap:8px;margin:0 0 8px;padding:2px 0 6px;display:flex;overflow-x:auto}.T6a3_a_shot{object-fit:cover;border:1px solid var(--dsw-alias-border-default,#e5e7eb);background:var(--dsw-alias-bg-layer-2,#f3f4f6);border-radius:8px;flex:none;max-width:260px;height:150px}.T6a3_a_cmd{background:var(--dsw-alias-bg-layer-2,#f3f4f6);word-break:break-all;border-radius:6px;margin:8px 0 0;padding:8px 10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:18px}.T6a3_a_warnLine{color:var(--dsw-alias-state-warn-primary,#b45309);align-items:center;gap:4px;margin:0;font-size:12px;font-weight:600;line-height:18px;display:flex}.T6a3_a_modalNote{color:var(--dsw-alias-label-tertiary,#8b93a1);align-items:center;gap:4px;margin:12px 0 0;font-size:12px;line-height:18px;display:flex}.T6a3_a_grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;display:grid}.T6a3_a_swatches{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:8px;gap:0;height:34px;display:flex;overflow:hidden}.T6a3_a_themesGrid{margin-bottom:12px}.T6a3_a_swatches i{flex:1}.T6a3_a_card{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;flex-direction:column;gap:12px;padding:12px 14px;display:flex}.T6a3_a_row1{align-items:center;gap:10px;min-width:0;display:flex}.T6a3_a_srcBtn.T6a3_a_srcBtn{color:var(--dsw-alias-label-secondary,#9ca3af);flex-shrink:0;align-self:flex-start;font-weight:400}.T6a3_a_av{color:#fff;object-fit:cover;background:var(--dsw-alias-bg-layer-2,#f3f4f6);border-radius:50%;flex-shrink:0;place-items:center;width:16px;height:16px;font-size:9px;font-weight:700;display:grid}.T6a3_a_nm{text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:600;line-height:22px;overflow:hidden}.T6a3_a_byline{align-items:center;gap:6px;min-width:0;margin-top:2px;display:flex}.T6a3_a_owner{color:var(--dsw-alias-label-secondary,#9ca3af);font-size:11px}.T6a3_a_desc{color:var(--dsw-alias-label-tertiary,#8b93a1);min-height:36px;margin:0;font-size:12px;line-height:18px}.T6a3_a_foot{align-items:center;gap:8px;margin-top:auto;display:flex}.T6a3_a_grow{flex:1}.T6a3_a_titleRow{align-items:center;gap:10px;display:flex}.T6a3_a_version{color:var(--dsw-alias-label-tertiary,#8b93a1);font-variant-numeric:tabular-nums;flex-shrink:0;font-size:12px;line-height:20px}.T6a3_a_descTight{min-height:0}.T6a3_a_src{color:var(--dsw-alias-label-secondary,#9ca3af);font-size:11px;text-decoration:none}.T6a3_a_src:hover{color:var(--dsw-alias-brand-primary,#4f6ef7)}.T6a3_a_dot{vertical-align:2px;margin-left:5px}.T6a3_a_act{flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:11px;display:flex}.T6a3_a_actLive{color:var(--dsw-alias-state-success-primary,#16a34a);align-items:center;gap:4px;font-weight:600;display:inline-flex}.T6a3_a_actWarn{color:var(--dsw-alias-state-warn-primary,#b45309);align-items:center;gap:4px;font-weight:600;display:inline-flex}.T6a3_a_actBroken{color:var(--dsw-alias-state-error-primary,#dc2626);align-items:center;gap:4px;font-weight:600;display:inline-flex}.T6a3_a_actWhy{color:var(--dsw-alias-label-secondary,#6b7280);margin-top:2px}.T6a3_a_loading{color:var(--dsw-alias-label-secondary,#9ca3af);flex-direction:column;align-items:center;gap:12px;padding:48px;font-size:13px;display:flex}.T6a3_a_spin{color:var(--dsw-alias-brand-primary,#4f6ef7);flex-shrink:0;animation:.8s linear infinite T6a3_a_sp;display:inline-flex}.T6a3_a_logoMark{color:var(--dsw-alias-brand-primary,#4f6ef7);flex-shrink:0;display:inline-flex}.T6a3_a_logoPlug{transform-box:fill-box;transform-origin:50%;animation:1.5s cubic-bezier(.4,0,.2,1) infinite T6a3_a_dshmPlug}@keyframes T6a3_a_dshmPlug{0%,12%{transform:rotate(9deg)}45%,62%{transform:translate(-1.28px,1.27px)rotate(0)}95%,to{transform:rotate(9deg)}}@media (prefers-reduced-motion:reduce){.T6a3_a_logoPlug,.T6a3_a_spin{animation:1.5s ease-in-out infinite T6a3_a_dshmPlugFade}}@keyframes T6a3_a_dshmPlugFade{0%,to{opacity:1}50%{opacity:.35}}@keyframes T6a3_a_sp{to{transform:rotate(360deg)}}.T6a3_a_progress{background:var(--dsw-alias-bg-layer-2,#f3f4f6);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);color:var(--dsw-alias-label-secondary,#6b7280);border-radius:8px;flex-wrap:wrap;align-items:center;gap:9px;margin:0;padding:8px 12px;font-size:12px;display:flex}.T6a3_a_bar{background:var(--dsw-alias-border-l1,#e5e7eb);border-radius:99px;width:100%;height:4px;overflow:hidden}.T6a3_a_barFill{background:var(--dsw-alias-brand-primary,#4f6ef7);border-radius:99px;height:100%;transition:width .6s}.T6a3_a_barWave{width:30%;animation:1.2s ease-in-out infinite T6a3_a_dshmSlide}@keyframes T6a3_a_dshmSlide{0%{margin-left:-30%}to{margin-left:100%}}.T6a3_a_irow .T6a3_a_progress{margin-top:8px}.T6a3_a_progress code{text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:11px;overflow:hidden}.T6a3_a_empty{color:var(--dsw-alias-label-secondary,#9ca3af);text-align:center;padding:32px;font-size:13px}.T6a3_a_err{color:var(--dsw-alias-state-error-primary,#dc2626);white-space:pre-wrap;word-break:break-all;margin:8px 0;font-size:12px}.T6a3_a_irow{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;align-items:center;gap:10px;margin-bottom:8px;padding:12px 14px;display:flex}.T6a3_a_irowMissing{filter:grayscale();opacity:.5}.T6a3_a_irow>.T6a3_a_src,.T6a3_a_irow>.T6a3_a_owner,.T6a3_a_irow button{white-space:nowrap;flex-shrink:0}.T6a3_a_tabSearchRow{padding:0 4px 10px;display:flex}.T6a3_a_tabSearch{width:260px}.T6a3_a_spec{color:var(--dsw-alias-label-secondary,#9ca3af);overflow-wrap:anywhere;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:11px}.T6a3_a_specTag{white-space:nowrap;border-radius:4px;flex-shrink:0;align-items:center;height:16px;padding:0 5px;font-size:10px;font-weight:600;display:inline-flex}.T6a3_a_specTagGit{color:#0b7285;background:#12a3c41f}.T6a3_a_specTagFile{color:#b07d1b;background:#f0b42924}.T6a3_a_backupCheckList .T6a3_a_grow{white-space:nowrap;text-overflow:ellipsis;flex:70%;min-width:0;overflow:hidden}.T6a3_a_backupCheckList .T6a3_a_spec{text-align:right;white-space:nowrap;text-overflow:ellipsis;flex:0 30%;max-width:30%;overflow:hidden}.T6a3_a_staleAction{margin-top:8px}.T6a3_a_pct{color:var(--dsw-alias-label-secondary,#6b7280);flex-shrink:0;font-size:11px;font-weight:600}.T6a3_a_pager{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 4px;display:flex}.T6a3_a_pagerPages{flex-wrap:wrap;flex:1;justify-content:center;align-items:center;gap:6px;min-width:0;display:flex}.T6a3_a_pageEllipsis{color:var(--dsw-alias-label-secondary,#9ca3af);padding:0 2px;font-size:12px}.T6a3_a_pageInfo{color:var(--dsw-alias-label-secondary,#6b7280);white-space:nowrap;font-size:12px}.T6a3_a_depBadge{border:1px solid var(--dsw-alias-state-warn-primary,#b45309);color:var(--dsw-alias-state-warn-primary,#b45309);white-space:nowrap;border-radius:4px;flex-shrink:0;margin-left:6px;padding:1px 6px;font-size:11px;font-weight:600;line-height:16px}.T6a3_a_deprecate{color:var(--dsw-alias-state-warn-primary,#b45309);background:var(--dsw-alias-bg-layer-2,#fdf3e3);border:1px solid var(--dsw-alias-border-l2,#f3e3c3);border-radius:8px;margin:0;padding:8px 10px;font-size:12px;line-height:18px}.T6a3_a_deprecate a{color:var(--dsw-alias-state-warn-primary,#b45309);text-decoration:underline}.T6a3_a_deprecate .T6a3_a_src{margin-left:8px}.T6a3_a_depLine{flex-wrap:wrap;align-items:center;gap:8px;display:flex}.T6a3_a_switch{border:1px solid var(--dsw-alias-border-l2,#d9dde3);background:var(--dsw-alias-bg-layer-2,#e5e7eb);cursor:pointer;border-radius:99px;flex-shrink:0;width:38px;height:22px;padding:0;transition:background .15s,border-color .15s;position:relative}.T6a3_a_switchOn{background:var(--dsw-alias-state-success-primary,#16a34a);border-color:var(--dsw-alias-state-success-primary,#16a34a)}.T6a3_a_switchMixed{background:var(--dsw-alias-state-warn-primary,#b45309);border-color:var(--dsw-alias-state-warn-primary,#b45309)}.T6a3_a_switchKnob{background:#fff;border-radius:99px;width:16px;height:16px;transition:left .15s;position:absolute;top:2px;left:2px;box-shadow:0 1px 2px #00000040}.T6a3_a_switchOn .T6a3_a_switchKnob,.T6a3_a_switchMixed .T6a3_a_switchKnob{left:18px}.T6a3_a_switch:disabled{opacity:.5;cursor:default}.T6a3_a_viewBar{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:8px;align-items:center;gap:2px;width:fit-content;margin-bottom:12px;padding:2px;display:flex}.T6a3_a_viewBtn{font:inherit;color:var(--dsw-alias-label-secondary,#6b7280);cursor:pointer;white-space:nowrap;background:0 0;border:none;border-radius:6px;padding:4px 10px;font-size:12px;line-height:18px}.T6a3_a_viewBtn:hover{color:var(--dsw-alias-brand-primary,#4f6ef7)}.T6a3_a_viewOn{background:var(--dsw-alias-bg-layer-2,#eef0f4);color:var(--dsw-alias-label-primary,#1f2328);font-weight:600}.T6a3_a_groupRow{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;margin-bottom:10px;padding:12px 14px}.T6a3_a_groupHead{align-items:center;gap:10px;min-width:0;display:flex}.T6a3_a_groupName{text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;line-height:20px;overflow:hidden}.T6a3_a_groupActions{flex-shrink:0;align-items:center;gap:6px;display:flex}.T6a3_a_groupMembers{flex-direction:column;gap:6px;margin-top:10px;display:flex}.T6a3_a_groupMember{background:var(--dsw-alias-bg-layer-2,#f7f8fa);border-radius:8px;align-items:center;gap:8px;padding:6px 8px;font-size:12px;line-height:18px;display:flex}.T6a3_a_groupMember .T6a3_a_nm{flex:1;min-width:0;font-size:12px}.T6a3_a_groupAddPanel{border-top:1px dashed var(--dsw-alias-border-l2,#e5e7eb);flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;display:flex}.T6a3_a_groupCreate{align-items:center;gap:8px;margin-bottom:10px;display:flex}.T6a3_a_inlineInput{flex:1;min-width:120px}.T6a3_a_assignRow{flex-wrap:wrap;align-items:center;gap:8px;display:flex}.T6a3_a_assignSelect{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);font:inherit;border-radius:6px;padding:3px 6px;font-size:12px;line-height:18px}.T6a3_a_groupHint{color:var(--dsw-alias-label-tertiary,#8b93a1);font-size:11px}.T6a3_a_sectAction{color:var(--dsw-alias-label-secondary,#6b7280);align-items:center;gap:8px;margin:14px 2px 8px;font-size:12px;font-weight:600;display:flex}.T6a3_a_backupGrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;display:grid}.T6a3_a_backupCard{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;flex-direction:column;gap:10px;padding:16px;display:flex}.T6a3_a_backupCard h3{margin:0;font-size:14px}.T6a3_a_backupCard p{color:var(--dsw-alias-label-secondary,#6b7280);margin:0;font-size:12px;line-height:18px}.T6a3_a_backupActions{flex-wrap:wrap;gap:8px;display:flex;position:relative}.T6a3_a_hiddenFile{opacity:0;pointer-events:none;width:1px;height:1px;position:absolute}.T6a3_a_backupInput{box-sizing:border-box;width:100%}.T6a3_a_backupCheck{cursor:pointer;align-items:center;gap:6px;font-size:12px;display:flex}.T6a3_a_backupWarn{margin:0;font-size:12px;line-height:18px;color:var(--dsw-alias-state-warn-primary,#b45309)!important}.T6a3_a_backupMessage{color:var(--dsw-alias-label-secondary,#6b7280);grid-column:1/-1;font-size:12px}.T6a3_a_backupCheckList{flex-direction:column;gap:6px;max-height:260px;margin:10px 0 4px;padding-right:4px;display:flex;overflow-y:auto}.T6a3_a_backupCheckList .T6a3_a_backupCheck{justify-content:space-between;gap:8px}.T6a3_a_diagPage{flex-direction:column;gap:12px;height:100%;min-height:0;display:flex;overflow-y:auto}.T6a3_a_diagSummary{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 14px;font-size:12px;display:flex}.T6a3_a_diagSummaryItem{color:var(--dsw-alias-label-secondary,#6b7280);white-space:nowrap;align-items:center;gap:6px;display:inline-flex}.T6a3_a_diagSummaryMeta{color:var(--dsw-alias-label-tertiary,#9ca3af);text-overflow:ellipsis;white-space:nowrap;max-width:320px;font-family:ui-monospace,Menlo,monospace;font-size:11px;overflow:hidden}.T6a3_a_diagSection{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;flex-direction:column;gap:8px;padding:12px 14px;display:flex}.T6a3_a_diagSection h3{color:var(--dsw-alias-label-primary,#1f2328);margin:0;font-size:13px;font-weight:600}.T6a3_a_diagCount{color:var(--dsw-alias-label-tertiary,#9ca3af);font-size:11px;font-weight:400}.T6a3_a_diagEmpty{color:var(--dsw-alias-label-secondary,#9ca3af);padding:8px 0;font-size:12px}.T6a3_a_diagBundle{border-top:1px solid var(--dsw-alias-border-l2,#f0f1f3);flex-direction:column;gap:6px;padding-top:8px;display:flex}.T6a3_a_diagBundle:first-of-type{border-top:none;padding-top:0}.T6a3_a_diagRow{flex-wrap:wrap;align-items:center;gap:8px;min-width:0;font-size:12px;line-height:18px;display:flex}.T6a3_a_diagMeta{align-items:baseline;gap:8px;min-width:0;font-size:12px;display:flex}.T6a3_a_diagKey{color:var(--dsw-alias-label-tertiary,#9ca3af);flex-shrink:0;min-width:64px;font-size:11px}.T6a3_a_diagVal{color:var(--dsw-alias-label-primary,#1f2328);overflow-wrap:anywhere;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:500}.T6a3_a_diagIndex{background:var(--dsw-alias-bg-layer-2,#f3f4f6);min-width:18px;height:18px;color:var(--dsw-alias-label-secondary,#6b7280);border-radius:9px;flex-shrink:0;justify-content:center;align-items:center;font-size:11px;font-weight:600;display:inline-flex}.T6a3_a_diagArrow{color:var(--dsw-alias-label-tertiary,#9ca3af);flex-shrink:0;font-size:12px}.T6a3_a_diagBadgeOfficial{background:var(--dsw-alias-brand-primary,#4f6ef7);color:#fff;border-radius:9px;flex-shrink:0;align-items:center;height:18px;padding:0 8px;font-size:11px;font-weight:600;display:inline-flex}.T6a3_a_diagBadgeCommunity{background:var(--dsw-alias-bg-layer-2,#f3f4f6);height:18px;color:var(--dsw-alias-label-secondary,#6b7280);border-radius:9px;flex-shrink:0;align-items:center;padding:0 8px;font-size:11px;display:inline-flex}.T6a3_a_diagBadgeShadow{background:var(--dsw-alias-state-error-primary,#dc2626);color:#fff;border-radius:9px;flex-shrink:0;align-items:center;height:18px;padding:0 8px;font-size:11px;font-weight:600;display:inline-flex}.T6a3_a_diagList{flex-direction:column;gap:6px;display:flex}.T6a3_a_sectionOverview{color:var(--dsw-alias-label-tertiary,#8b93a1);text-overflow:ellipsis;white-space:nowrap;max-width:100%;padding:2px 0 6px;font-size:12px;line-height:18px;overflow:hidden}.T6a3_a_diagAlert{color:var(--dsw-alias-state-warn-primary,#b45309)}.T6a3_a_ovRow{background:var(--dsw-alias-bg-layer-2,#f7f8fa);border-radius:8px;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;padding:6px 10px;font-size:12px;line-height:18px;display:flex}.T6a3_a_ovArrow{color:var(--dsw-alias-label-tertiary,#9ca3af);flex-shrink:0;font-size:12px}.T6a3_a_ovByTag{background:var(--dsw-alias-brand-primary,#4f6ef7);color:#fff;text-overflow:ellipsis;white-space:nowrap;border-radius:9px;flex-shrink:0;align-items:center;max-width:260px;height:18px;padding:0 8px;font-size:11px;font-weight:600;display:inline-flex;overflow:hidden}.T6a3_a_ovFrom{color:var(--dsw-alias-label-secondary,#6b7280);text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:12px;overflow:hidden}.T6a3_a_orphRow{background:var(--dsw-alias-bg-layer-2,#f7f8fa);border-radius:8px;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;padding:6px 10px;font-size:12px;line-height:18px;display:flex}.T6a3_a_orphBadge{background:var(--dsw-alias-state-warn-primary,#b45309);color:#fff;white-space:nowrap;border-radius:9px;flex-shrink:0;align-items:center;height:18px;padding:0 8px;font-size:11px;font-weight:600;display:inline-flex}.T6a3_a_dragHandle{width:20px;height:20px;color:var(--dsw-alias-label-tertiary,#9ca3af);cursor:grab;-webkit-user-select:none;user-select:none;flex-shrink:0;justify-content:center;align-items:center;font-size:12px;line-height:20px;display:inline-flex}.T6a3_a_dragOver{outline:2px dashed var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px;background:var(--dsw-alias-bg-layer-2,#f0f2f8);border-radius:8px}.T6a3_a_dragging{opacity:.45;background:var(--dsw-alias-bg-layer-2,#f3f4f6)}.T6a3_a_collapseHead{font:inherit;color:var(--dsw-alias-label-primary,#1f2328);cursor:pointer;text-align:left;background:0 0;border:none;align-items:center;gap:8px;width:100%;padding:0;font-size:13px;font-weight:600;display:flex}.T6a3_a_collapseIcon{color:var(--dsw-alias-label-secondary,#6b7280);flex-shrink:0;display:inline-flex}.T6a3_a_collapseTitle{flex:1;min-width:0}.T6a3_a_collapseBody{border-top:1px solid var(--dsw-alias-border-l2,#f0f1f3);overflow-wrap:anywhere;flex-direction:column;gap:10px;min-width:0;margin-top:8px;padding-top:10px;display:flex}.T6a3_a_panelNote{color:var(--dsw-alias-label-secondary,#6b7280);margin:0;font-size:12px;line-height:18px}.T6a3_a_fixFallback{flex-direction:column;gap:6px;margin:8px 0;display:flex}.T6a3_a_fixFallbackText{box-sizing:border-box;width:100%;color:var(--dsw-alias-label-primary,#1f2328);background:var(--dsw-alias-bg-layer-2,#f3f4f6);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);resize:vertical;white-space:pre-wrap;word-break:break-all;border-radius:6px;padding:8px 10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:16px}.T6a3_a_setCard{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);background:var(--dsw-alias-bg-layer-3,#fff);border-radius:12px;list-style:none;transition:border-color .16s,background .16s}.T6a3_a_setCard:hover{border-color:var(--dsw-alias-label-dimmed,#c8ccd4)}.T6a3_a_setCardOpen{background:var(--dsw-alias-bg-layer-2,#f7f8fa);border-color:var(--dsw-alias-label-dimmed,#c8ccd4)}.T6a3_a_setHeader{-webkit-appearance:none;appearance:none;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;background:0 0;border:0;border-radius:12px;align-items:center;gap:12px;padding:14px 16px;display:flex}.T6a3_a_setHeader:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:-2px}.T6a3_a_setHeadText{flex-direction:column;flex:1;gap:4px;min-width:0;display:flex}.T6a3_a_setName{color:var(--dsw-alias-label-primary,#1f2328);font-size:15px;font-weight:600;line-height:1.4}.T6a3_a_setDesc{color:var(--dsw-alias-label-tertiary,#8b93a1);font-size:13px;line-height:1.5}.T6a3_a_setChevron{color:var(--dsw-alias-label-tertiary,#8b93a1);flex:none;transition:transform .16s;display:inline-flex}.T6a3_a_setChevronOpen{transform:rotate(180deg)}.T6a3_a_setBody{border-top:1px solid var(--dsw-alias-border-l2,#e5e7eb);margin:0 16px;padding-bottom:8px}.T6a3_a_setRow{align-items:center;gap:12px;padding:12px 0;display:flex}.T6a3_a_setRow+.T6a3_a_setRow{border-top:1px solid var(--dsw-alias-border-l2,#e5e7eb)}.T6a3_a_setLabelBox{flex-direction:column;flex:1;gap:3px;min-width:0;display:flex}.T6a3_a_setLabel{font-size:13px;line-height:20px}.T6a3_a_setHint{color:var(--dsw-alias-label-tertiary,#8b93a1);font-size:12px;line-height:18px}.T6a3_a_setConfirm{border-top:1px solid var(--dsw-alias-border-l2,#e5e7eb);flex-direction:column;gap:8px;padding:12px 0 4px;display:flex}.T6a3_a_setCheck{cursor:pointer;align-items:center;gap:8px;font-size:12px;line-height:18px;display:flex}.T6a3_a_setActions{border-top:1px solid var(--dsw-alias-border-l2,#e5e7eb);justify-content:flex-end;align-items:center;gap:8px;padding:12px 0 4px;display:flex}.T6a3_a_setDanger{color:var(--dsw-alias-state-error-primary,#dc2626)}.T6a3_a_setSeg{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:8px;flex-shrink:0;gap:2px;padding:2px;display:inline-flex}.T6a3_a_setSegBtn{font:inherit;color:var(--dsw-alias-label-secondary,#6b7280);cursor:pointer;background:0 0;border:none;border-radius:6px;padding:3px 10px;font-size:12px;line-height:18px}.T6a3_a_setSegBtn:disabled{cursor:default;opacity:.5}.T6a3_a_setSegOn{background:var(--dsw-alias-bg-layer-2,#eef0f4);color:var(--dsw-alias-label-primary,#1f2328);font-weight:600}.T6a3_a_setBetaTag{background:var(--dsw-alias-bg-module-platform,#eef0f4);color:var(--dsw-alias-label-secondary,#6b7280);border-radius:9px;margin-left:6px;padding:0 6px;font-size:11px;font-weight:600;line-height:17px}.T6a3_a_agnes{flex-direction:column;gap:12px;height:100%;min-height:0;padding:2px 2px 8px;display:flex;overflow-y:auto}.T6a3_a_agnesHead{flex-direction:column;gap:4px;display:flex}.T6a3_a_agnesTitle{margin:0;font-size:16px;font-weight:500;line-height:24px}.T6a3_a_agnesSub{color:var(--dsw-alias-label-tertiary,#8b93a1);margin:0;font-size:13px;line-height:20px}.T6a3_a_agnesCard{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;flex-direction:column;gap:10px;padding:12px 14px;display:flex}.T6a3_a_agnesRow{flex-wrap:wrap;align-items:flex-start;gap:12px;display:flex}.T6a3_a_agnesLabelBox{flex-direction:column;flex:1;gap:3px;min-width:220px;display:flex}.T6a3_a_agnesLabel{font-size:13px;font-weight:600;line-height:20px}.T6a3_a_agnesHint{color:var(--dsw-alias-label-tertiary,#8b93a1);font-size:12px;line-height:18px}.T6a3_a_agnesKeyState{flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px;display:flex}.T6a3_a_agnesKeyOn{color:var(--dsw-alias-state-success-primary,#16a34a);align-items:center;gap:4px;font-size:11px;font-weight:600;display:inline-flex}.T6a3_a_agnesKeyOff{color:var(--dsw-alias-state-warn-primary,#b45309);align-items:center;gap:4px;font-size:11px;font-weight:600;display:inline-flex}.T6a3_a_agnesKeyFlash{color:var(--dsw-alias-label-secondary,#6b7280);font-size:11px}.T6a3_a_agnesKeyActions{align-items:center;gap:8px;min-width:0;display:flex}.T6a3_a_agnesKeyInput{box-sizing:border-box;width:280px;max-width:100%}.T6a3_a_agnesModes{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:8px;gap:2px;width:fit-content;padding:2px;display:flex}.T6a3_a_agnesPrompt{box-sizing:border-box;width:100%;font:inherit;color:var(--dsw-alias-label-primary,#1f2328);background:var(--dsw-alias-bg-layer-2,#f7f8fa);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);resize:vertical;border-radius:8px;min-height:64px;padding:8px 10px;font-size:13px;line-height:20px}.T6a3_a_agnesPrompt:disabled{opacity:.6}.T6a3_a_agnesInputs{flex-direction:column;gap:8px;display:flex}.T6a3_a_agnesThumbs{flex-wrap:wrap;gap:8px;display:flex}.T6a3_a_agnesThumb{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:8px;flex-shrink:0;width:72px;height:72px;position:relative;overflow:hidden}.T6a3_a_agnesThumbImg{object-fit:cover;width:100%;height:100%;display:block}.T6a3_a_agnesThumbX{color:#fff;cursor:pointer;background:#0000008c;border:none;border-radius:99px;width:20px;height:20px;padding:0;font-size:13px;line-height:20px;position:absolute;top:2px;right:2px}.T6a3_a_agnesThumbX:hover{background:#000000bf}.T6a3_a_agnesAddWrap{flex-wrap:wrap;align-items:center;gap:8px;display:flex}.T6a3_a_agnesParams{flex-wrap:wrap;align-items:flex-end;gap:12px;display:flex}.T6a3_a_agnesParam{color:var(--dsw-alias-label-secondary,#6b7280);flex-direction:column;gap:4px;font-size:12px;display:flex}.T6a3_a_agnesResult{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);object-fit:contain;background:var(--dsw-alias-bg-layer-2,#f3f4f6);border-radius:8px;max-width:100%;max-height:420px}.T6a3_a_agnesResultBar{flex-wrap:wrap;align-items:center;gap:12px;display:flex}.T6a3_a_agnesGroups{flex-direction:column;gap:8px;display:flex}.T6a3_a_agnesGroup{flex-wrap:wrap;align-items:center;gap:10px;display:flex}.T6a3_a_agnesGroupLabel{color:var(--dsw-alias-label-tertiary,#8b93a1);text-transform:uppercase;letter-spacing:.04em;min-width:fit-content;font-size:11px;font-weight:600;line-height:16px}.T6a3_a_agnesUrlInput{box-sizing:border-box;width:100%;max-width:440px}.T6a3_a_agnesKeyframes{flex-direction:column;gap:8px;max-width:480px;display:flex}.T6a3_a_agnesKeyframeRow{align-items:center;gap:8px;display:flex}.T6a3_a_agnesPoll{flex-wrap:wrap;align-items:center;gap:10px;display:flex}.T6a3_a_agnesProgress{background:var(--dsw-alias-bg-layer-2,#f3f4f6);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:99px;flex:1;min-width:160px;height:8px;overflow:hidden}.T6a3_a_agnesProgressBar{background:var(--dsw-alias-state-info-primary,#2563eb);border-radius:99px;height:100%;transition:width .4s}.T6a3_a_agnesResultVideo{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);background:var(--dsw-alias-bg-layer-2,#f3f4f6);border-radius:8px;width:100%;max-width:640px;max-height:420px}";
+		const tagId = "dshmarket/Market.module.css";
+		if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId) + "]") === null) {
+			const tag = document.createElement("style");
+			tag.dataset.plugin = "dshmarket";
+			tag.dataset.pluginCss = tagId;
+			tag.textContent = css;
+			document.head.appendChild(tag);
+		}
+		var Market_module_css_default = {
+			"act": "T6a3_a_act",
+			"actBroken": "T6a3_a_actBroken",
+			"actLive": "T6a3_a_actLive",
+			"actWarn": "T6a3_a_actWarn",
+			"actWhy": "T6a3_a_actWhy",
+			"agnes": "T6a3_a_agnes",
+			"agnesAddWrap": "T6a3_a_agnesAddWrap",
+			"agnesCard": "T6a3_a_agnesCard",
+			"agnesGroup": "T6a3_a_agnesGroup",
+			"agnesGroupLabel": "T6a3_a_agnesGroupLabel",
+			"agnesGroups": "T6a3_a_agnesGroups",
+			"agnesHead": "T6a3_a_agnesHead",
+			"agnesHint": "T6a3_a_agnesHint",
+			"agnesInputs": "T6a3_a_agnesInputs",
+			"agnesKeyActions": "T6a3_a_agnesKeyActions",
+			"agnesKeyFlash": "T6a3_a_agnesKeyFlash",
+			"agnesKeyframeRow": "T6a3_a_agnesKeyframeRow",
+			"agnesKeyframes": "T6a3_a_agnesKeyframes",
+			"agnesKeyInput": "T6a3_a_agnesKeyInput",
+			"agnesKeyOff": "T6a3_a_agnesKeyOff",
+			"agnesKeyOn": "T6a3_a_agnesKeyOn",
+			"agnesKeyState": "T6a3_a_agnesKeyState",
+			"agnesLabel": "T6a3_a_agnesLabel",
+			"agnesLabelBox": "T6a3_a_agnesLabelBox",
+			"agnesModes": "T6a3_a_agnesModes",
+			"agnesParam": "T6a3_a_agnesParam",
+			"agnesParams": "T6a3_a_agnesParams",
+			"agnesPoll": "T6a3_a_agnesPoll",
+			"agnesProgress": "T6a3_a_agnesProgress",
+			"agnesProgressBar": "T6a3_a_agnesProgressBar",
+			"agnesPrompt": "T6a3_a_agnesPrompt",
+			"agnesResult": "T6a3_a_agnesResult",
+			"agnesResultBar": "T6a3_a_agnesResultBar",
+			"agnesResultVideo": "T6a3_a_agnesResultVideo",
+			"agnesRow": "T6a3_a_agnesRow",
+			"agnesSub": "T6a3_a_agnesSub",
+			"agnesThumb": "T6a3_a_agnesThumb",
+			"agnesThumbImg": "T6a3_a_agnesThumbImg",
+			"agnesThumbs": "T6a3_a_agnesThumbs",
+			"agnesThumbX": "T6a3_a_agnesThumbX",
+			"agnesTitle": "T6a3_a_agnesTitle",
+			"agnesUrlInput": "T6a3_a_agnesUrlInput",
+			"assignRow": "T6a3_a_assignRow",
+			"assignSelect": "T6a3_a_assignSelect",
+			"av": "T6a3_a_av",
+			"backupActions": "T6a3_a_backupActions",
+			"backupCard": "T6a3_a_backupCard",
+			"backupCheck": "T6a3_a_backupCheck",
+			"backupCheckList": "T6a3_a_backupCheckList",
+			"backupGrid": "T6a3_a_backupGrid",
+			"backupInput": "T6a3_a_backupInput",
+			"backupMessage": "T6a3_a_backupMessage",
+			"backupWarn": "T6a3_a_backupWarn",
+			"banner": "T6a3_a_banner",
+			"bannerHint": "T6a3_a_bannerHint",
+			"bannerIcon": "T6a3_a_bannerIcon",
+			"bar": "T6a3_a_bar",
+			"barFill": "T6a3_a_barFill",
+			"barWave": "T6a3_a_barWave",
+			"body": "T6a3_a_body",
+			"byline": "T6a3_a_byline",
+			"card": "T6a3_a_card",
+			"cats": "T6a3_a_cats",
+			"catsCollapsed": "T6a3_a_catsCollapsed",
+			"catsRow": "T6a3_a_catsRow",
+			"catsToggle": "T6a3_a_catsToggle",
+			"catsWrap": "T6a3_a_catsWrap",
+			"cmd": "T6a3_a_cmd",
+			"collapseBody": "T6a3_a_collapseBody",
+			"collapseHead": "T6a3_a_collapseHead",
+			"collapseIcon": "T6a3_a_collapseIcon",
+			"collapseTitle": "T6a3_a_collapseTitle",
+			"depBadge": "T6a3_a_depBadge",
+			"depLine": "T6a3_a_depLine",
+			"deprecate": "T6a3_a_deprecate",
+			"desc": "T6a3_a_desc",
+			"descTight": "T6a3_a_descTight",
+			"diagAlert": "T6a3_a_diagAlert",
+			"diagArrow": "T6a3_a_diagArrow",
+			"diagBadgeCommunity": "T6a3_a_diagBadgeCommunity",
+			"diagBadgeOfficial": "T6a3_a_diagBadgeOfficial",
+			"diagBadgeShadow": "T6a3_a_diagBadgeShadow",
+			"diagBundle": "T6a3_a_diagBundle",
+			"diagCount": "T6a3_a_diagCount",
+			"diagEmpty": "T6a3_a_diagEmpty",
+			"diagIndex": "T6a3_a_diagIndex",
+			"diagKey": "T6a3_a_diagKey",
+			"diagList": "T6a3_a_diagList",
+			"diagMeta": "T6a3_a_diagMeta",
+			"diagPage": "T6a3_a_diagPage",
+			"diagRow": "T6a3_a_diagRow",
+			"diagSection": "T6a3_a_diagSection",
+			"diagSummary": "T6a3_a_diagSummary",
+			"diagSummaryItem": "T6a3_a_diagSummaryItem",
+			"diagSummaryMeta": "T6a3_a_diagSummaryMeta",
+			"diagVal": "T6a3_a_diagVal",
+			"dot": "T6a3_a_dot",
+			"dragging": "T6a3_a_dragging",
+			"dragHandle": "T6a3_a_dragHandle",
+			"dragOver": "T6a3_a_dragOver",
+			"dshmPlug": "T6a3_a_dshmPlug",
+			"dshmPlugFade": "T6a3_a_dshmPlugFade",
+			"dshmSlide": "T6a3_a_dshmSlide",
+			"empty": "T6a3_a_empty",
+			"err": "T6a3_a_err",
+			"fixFallback": "T6a3_a_fixFallback",
+			"fixFallbackText": "T6a3_a_fixFallbackText",
+			"foot": "T6a3_a_foot",
+			"grid": "T6a3_a_grid",
+			"groupActions": "T6a3_a_groupActions",
+			"groupAddPanel": "T6a3_a_groupAddPanel",
+			"groupCreate": "T6a3_a_groupCreate",
+			"groupHead": "T6a3_a_groupHead",
+			"groupHint": "T6a3_a_groupHint",
+			"groupMember": "T6a3_a_groupMember",
+			"groupMembers": "T6a3_a_groupMembers",
+			"groupName": "T6a3_a_groupName",
+			"groupRow": "T6a3_a_groupRow",
+			"grow": "T6a3_a_grow",
+			"head": "T6a3_a_head",
+			"hiddenFile": "T6a3_a_hiddenFile",
+			"inlineInput": "T6a3_a_inlineInput",
+			"irow": "T6a3_a_irow",
+			"irowMissing": "T6a3_a_irowMissing",
+			"loading": "T6a3_a_loading",
+			"logoMark": "T6a3_a_logoMark",
+			"logoPlug": "T6a3_a_logoPlug",
+			"modalNote": "T6a3_a_modalNote",
+			"nm": "T6a3_a_nm",
+			"okState": "T6a3_a_okState",
+			"on": "T6a3_a_on",
+			"orphBadge": "T6a3_a_orphBadge",
+			"orphRow": "T6a3_a_orphRow",
+			"ovArrow": "T6a3_a_ovArrow",
+			"ovByTag": "T6a3_a_ovByTag",
+			"ovFrom": "T6a3_a_ovFrom",
+			"ovRow": "T6a3_a_ovRow",
+			"owner": "T6a3_a_owner",
+			"pageEllipsis": "T6a3_a_pageEllipsis",
+			"pageInfo": "T6a3_a_pageInfo",
+			"pager": "T6a3_a_pager",
+			"pagerPages": "T6a3_a_pagerPages",
+			"panelNote": "T6a3_a_panelNote",
+			"pct": "T6a3_a_pct",
+			"progress": "T6a3_a_progress",
+			"root": "T6a3_a_root",
+			"row1": "T6a3_a_row1",
+			"sectAction": "T6a3_a_sectAction",
+			"sectionOverview": "T6a3_a_sectionOverview",
+			"setActions": "T6a3_a_setActions",
+			"setBetaTag": "T6a3_a_setBetaTag",
+			"setBody": "T6a3_a_setBody",
+			"setCard": "T6a3_a_setCard",
+			"setCardOpen": "T6a3_a_setCardOpen",
+			"setCheck": "T6a3_a_setCheck",
+			"setChevron": "T6a3_a_setChevron",
+			"setChevronOpen": "T6a3_a_setChevronOpen",
+			"setConfirm": "T6a3_a_setConfirm",
+			"setDanger": "T6a3_a_setDanger",
+			"setDesc": "T6a3_a_setDesc",
+			"setHeader": "T6a3_a_setHeader",
+			"setHeadText": "T6a3_a_setHeadText",
+			"setHint": "T6a3_a_setHint",
+			"setLabel": "T6a3_a_setLabel",
+			"setLabelBox": "T6a3_a_setLabelBox",
+			"setName": "T6a3_a_setName",
+			"setRow": "T6a3_a_setRow",
+			"setSeg": "T6a3_a_setSeg",
+			"setSegBtn": "T6a3_a_setSegBtn",
+			"setSegOn": "T6a3_a_setSegOn",
+			"shot": "T6a3_a_shot",
+			"shots": "T6a3_a_shots",
+			"sp": "T6a3_a_sp",
+			"spec": "T6a3_a_spec",
+			"specTag": "T6a3_a_specTag",
+			"specTagFile": "T6a3_a_specTagFile",
+			"specTagGit": "T6a3_a_specTagGit",
+			"spin": "T6a3_a_spin",
+			"src": "T6a3_a_src",
+			"srcBtn": "T6a3_a_srcBtn",
+			"staleAction": "T6a3_a_staleAction",
+			"star": "T6a3_a_star",
+			"sub": "T6a3_a_sub",
+			"swatches": "T6a3_a_swatches",
+			"switch": "T6a3_a_switch",
+			"switchKnob": "T6a3_a_switchKnob",
+			"switchMixed": "T6a3_a_switchMixed",
+			"switchOn": "T6a3_a_switchOn",
+			"tab": "T6a3_a_tab",
+			"tabs": "T6a3_a_tabs",
+			"tabSearch": "T6a3_a_tabSearch",
+			"tabSearchRow": "T6a3_a_tabSearchRow",
+			"tag": "T6a3_a_tag",
+			"themesGrid": "T6a3_a_themesGrid",
+			"title": "T6a3_a_title",
+			"titleRow": "T6a3_a_titleRow",
+			"top": "T6a3_a_top",
+			"topBtn": "T6a3_a_topBtn",
+			"version": "T6a3_a_version",
+			"viewBar": "T6a3_a_viewBar",
+			"viewBtn": "T6a3_a_viewBtn",
+			"viewOn": "T6a3_a_viewOn",
+			"warnLine": "T6a3_a_warnLine"
+		};
+		//#endregion
+		//#region src/client/AgnesSection.tsx
+		/**
+		* The Agnes AI settings tab (dsh-market client).
+		*
+		* A self-contained generation studio over the /dsh-market/agnes/* routes:
+		* API key management, image generation (text-to-image / image-to-image /
+		* multi-image composition) and video generation (text-to-video /
+		* image-to-video / keyframe animation) with async task polling.
+		*
+		* The API key never appears in the browser's network traffic to Agnes — the
+		* routes hold it server-side. What the page sends is only the prompt, the
+		* size/ratio (or duration/resolution), the input images (data URIs) or
+		* public image URLs for video; what it receives is the finished image URL
+		* or the video URL.
+		*/
+		const SIZES = [
+			"1K",
+			"2K",
+			"3K",
+			"4K"
+		];
+		const RATIOS = [
+			"1:1",
+			"3:4",
+			"4:3",
+			"16:9",
+			"9:16",
+			"2:3",
+			"3:2",
+			"21:9"
+		];
+		/** Video duration presets → frame counts (docs: 8n + 1, ≤ 441, @24fps). */
+		const DURATIONS = [
+			"3s",
+			"5s",
+			"10s",
+			"18s"
+		];
+		const DURATION_FRAMES = {
+			"3s": 81,
+			"5s": 121,
+			"10s": 241,
+			"18s": 441
+		};
+		const VIDEO_FRAME_RATE = 24;
+		const VIDEO_RESOLUTIONS = [
+			"480p",
+			"720p",
+			"1080p"
+		];
+		const VIDEO_RATIOS = [
+			"16:9",
+			"9:16",
+			"1:1",
+			"4:3",
+			"3:4"
+		];
+		/** Resolution + ratio → width/height; the API maps to the nearest tier. */
+		const VIDEO_SIZES = {
+			"480p": {
+				"16:9": [832, 448],
+				"9:16": [448, 832],
+				"1:1": [512, 512],
+				"4:3": [640, 480],
+				"3:4": [480, 640]
+			},
+			"720p": {
+				"16:9": [1280, 720],
+				"9:16": [720, 1280],
+				"1:1": [720, 720],
+				"4:3": [960, 720],
+				"3:4": [720, 960]
+			},
+			"1080p": {
+				"16:9": [1920, 1080],
+				"9:16": [1080, 1920],
+				"1:1": [1080, 1080],
+				"4:3": [1440, 1080],
+				"3:4": [1080, 1440]
+			}
+		};
+		const MAX_IMAGES = 4;
+		const MAX_FILE_BYTES = 8388608;
+		const MIN_KEYFRAMES = 2;
+		const MAX_KEYFRAMES = 4;
+		const POLL_INTERVAL_MS = 4e3;
+		const POLL_DEADLINE_MS = 18e5;
+		const IMAGE_MODES = [
+			"t2i",
+			"i2i",
+			"multi"
+		];
+		const VIDEO_MODES = [
+			"t2v",
+			"i2v",
+			"keyframes"
+		];
+		const MODE_HINTS = {
+			t2i: "agnesModeT2iHint",
+			i2i: "agnesModeI2iHint",
+			multi: "agnesModeMultiHint",
+			t2v: "agnesModeT2vHint",
+			i2v: "agnesModeI2vHint",
+			keyframes: "agnesModeKeyframesHint"
+		};
+		const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+		/** True when a status payload carries a key source the UI understands. */
+		function readKeyStatus(body) {
+			return {
+				configured: body.configured === true,
+				source: body.source === "env" || body.source === "session" ? body.source : "none"
+			};
+		}
+		function readResult(body) {
+			const result = body ?? {};
+			return {
+				ok: result.ok === true,
+				url: typeof result.url === "string" ? result.url : void 0,
+				b64_json: typeof result.b64_json === "string" ? result.b64_json : void 0,
+				source: result.source === "env" || result.source === "session" ? result.source : void 0,
+				error: typeof result.error === "string" ? result.error : void 0
+			};
+		}
+		function readVideoTask(value) {
+			const task = value ?? {};
+			if (typeof task.videoId !== "string") return void 0;
+			const status = typeof task.status === "string" ? task.status : "queued";
+			return {
+				videoId: task.videoId,
+				status: status === "in_progress" || status === "completed" || status === "failed" ? status : "queued",
+				progress: typeof task.progress === "number" && Number.isFinite(task.progress) ? task.progress : 0,
+				seconds: typeof task.seconds === "string" ? task.seconds : null,
+				size: typeof task.size === "string" ? task.size : null,
+				error: typeof task.error === "string" ? task.error : null
+			};
+		}
+		function readVideoCreate(body) {
+			const result = body ?? {};
+			return {
+				ok: result.ok === true,
+				task: typeof result.task === "object" && result.task !== null ? readVideoTask(result.task) : void 0,
+				source: result.source === "env" || result.source === "session" ? result.source : void 0,
+				error: typeof result.error === "string" ? result.error : void 0
+			};
+		}
+		function readVideoPoll(body) {
+			const result = body ?? {};
+			return {
+				ok: result.ok === true,
+				task: typeof result.task === "object" && result.task !== null ? readVideoTask(result.task) : void 0,
+				url: typeof result.url === "string" ? result.url : null,
+				error: typeof result.error === "string" ? result.error : void 0
+			};
+		}
+		function AgnesSection({ t }) {
+			const [keyInput, setKeyInput] = (0, react.useState)("");
+			const [keyStatus, setKeyStatus] = (0, react.useState)(null);
+			const [keyFlash, setKeyFlash] = (0, react.useState)(null);
+			const [mode, setMode] = (0, react.useState)("t2i");
+			const [prompt, setPrompt] = (0, react.useState)("");
+			const [images, setImages] = (0, react.useState)([]);
+			const [size, setSize] = (0, react.useState)("1K");
+			const [ratio, setRatio] = (0, react.useState)("1:1");
+			const [duration, setDuration] = (0, react.useState)("5s");
+			const [resolution, setResolution] = (0, react.useState)("720p");
+			const [videoRatio, setVideoRatio] = (0, react.useState)("16:9");
+			const [negativePrompt, setNegativePrompt] = (0, react.useState)("");
+			const [imageUrl, setImageUrl] = (0, react.useState)("");
+			const [keyframeUrls, setKeyframeUrls] = (0, react.useState)(["", ""]);
+			const [phase, setPhase] = (0, react.useState)("idle");
+			const [result, setResult] = (0, react.useState)(null);
+			const [task, setTask] = (0, react.useState)(null);
+			const [videoUrl, setVideoUrl] = (0, react.useState)(null);
+			const [videoSource, setVideoSource] = (0, react.useState)(void 0);
+			const [progress, setProgress] = (0, react.useState)(0);
+			const [error, setError] = (0, react.useState)(null);
+			const fileRef = (0, react.useRef)(null);
+			const mountedRef = (0, react.useRef)(true);
+			const isVideoMode = mode === "t2v" || mode === "i2v" || mode === "keyframes";
+			const busy = phase === "working" || phase === "polling";
+			const refreshKeyStatus = (0, react.useCallback)(async () => {
+				try {
+					const response = await fetch("/dsh-market/agnes/status", { cache: "no-store" });
+					setKeyStatus(readKeyStatus(await response.json()));
+				} catch {
+					setKeyStatus({
+						configured: false,
+						source: "none"
+					});
+				}
+			}, []);
+			(0, react.useEffect)(() => {
+				refreshKeyStatus();
+				return () => {
+					mountedRef.current = false;
+				};
+			}, [refreshKeyStatus]);
+			const onSaveKey = (0, react.useCallback)(() => {
+				setKeyFlash(null);
+				(async () => {
+					try {
+						const body = await (await fetch("/dsh-market/agnes/key", {
+							method: "POST",
+							headers: { "content-type": "application/json" },
+							body: JSON.stringify({ apiKey: keyInput })
+						})).json();
+						if (body.ok !== true) {
+							setError(body.error ?? t("agnesFailed"));
+							return;
+						}
+						setKeyInput("");
+						setKeyFlash(t("agnesKeySaved"));
+						setKeyStatus(readKeyStatus({
+							configured: true,
+							source: body.source
+						}));
+					} catch (cause) {
+						setError(cause instanceof Error ? cause.message : String(cause));
+					}
+				})();
+			}, [keyInput, t]);
+			const onPickFiles = (0, react.useCallback)((event) => {
+				const files = event.target.files;
+				if (files === null) return;
+				setError(null);
+				for (const file of Array.from(files)) {
+					if (images.length >= MAX_IMAGES) break;
+					if (file.size > MAX_FILE_BYTES) {
+						setError(t("agnesImageTooLarge"));
+						continue;
+					}
+					const reader = new FileReader();
+					reader.onload = () => {
+						const value = String(reader.result);
+						if (value !== "") setImages((current) => [...current, value].slice(0, MAX_IMAGES));
+					};
+					reader.readAsDataURL(file);
+				}
+				event.target.value = "";
+			}, [images.length, t]);
+			const runVideo = (0, react.useCallback)(async (keyframes) => {
+				setPhase("working");
+				setResult(null);
+				setVideoUrl(null);
+				setTask(null);
+				setProgress(0);
+				const [width, height] = VIDEO_SIZES[resolution][videoRatio];
+				try {
+					const created = readVideoCreate(await (await fetch("/dsh-market/agnes/video", {
+						method: "POST",
+						headers: { "content-type": "application/json" },
+						body: JSON.stringify({
+							prompt,
+							numFrames: DURATION_FRAMES[duration],
+							frameRate: VIDEO_FRAME_RATE,
+							width,
+							height,
+							...mode === "i2v" ? { image: imageUrl.trim() } : {},
+							...keyframes !== void 0 ? { keyframes } : {},
+							...negativePrompt.trim() !== "" ? { negativePrompt: negativePrompt.trim() } : {}
+						})
+					})).json());
+					if (created.ok !== true || created.task === void 0) {
+						setError(created.error ?? t("agnesFailed"));
+						setPhase("failed");
+						return;
+					}
+					const createdTask = created.task;
+					setTask(createdTask);
+					setVideoSource(created.source);
+					setPhase("polling");
+					const deadline = Date.now() + POLL_DEADLINE_MS;
+					while (mountedRef.current && Date.now() < deadline) {
+						await sleep(POLL_INTERVAL_MS);
+						const polled = readVideoPoll(await (await fetch(`/dsh-market/agnes/video/result?videoId=${encodeURIComponent(createdTask.videoId)}`)).json());
+						if (polled.ok !== true || polled.task === void 0) {
+							setError(polled.error ?? t("agnesFailed"));
+							setPhase("failed");
+							return;
+						}
+						const polledTask = polled.task;
+						setTask(polledTask);
+						setProgress(polledTask.progress);
+						if (polledTask.status === "completed") {
+							setVideoUrl(polled.url ?? null);
+							setPhase("done");
+							return;
+						}
+						if (polledTask.status === "failed") {
+							setError(polledTask.error ?? t("agnesVideoFailed"));
+							setPhase("failed");
+							return;
+						}
+					}
+					if (mountedRef.current) {
+						setError(t("agnesVideoTimedOut"));
+						setPhase("failed");
+					}
+				} catch (cause) {
+					setError(cause instanceof Error ? cause.message : String(cause));
+					setPhase("failed");
+				}
+			}, [
+				duration,
+				imageUrl,
+				mode,
+				negativePrompt,
+				prompt,
+				resolution,
+				t,
+				videoRatio
+			]);
+			const onGenerate = (0, react.useCallback)(() => {
+				setError(null);
+				if (mode === "i2i" && images.length < 1) {
+					setError(t("agnesImageNeed"));
+					return;
+				}
+				if (mode === "multi" && images.length < 2) {
+					setError(t("agnesImageNeedMulti"));
+					return;
+				}
+				if (mode === "i2v" && imageUrl.trim() === "") {
+					setError(t("agnesVideoImageNeed"));
+					return;
+				}
+				if (mode === "keyframes") {
+					const urls = keyframeUrls.map((value) => value.trim()).filter((value) => value !== "");
+					if (urls.length < MIN_KEYFRAMES) {
+						setError(t("agnesVideoKeyframesNeed"));
+						return;
+					}
+					runVideo(urls);
+					return;
+				}
+				if (isVideoMode) {
+					runVideo(void 0);
+					return;
+				}
+				setPhase("working");
+				setResult(null);
+				(async () => {
+					try {
+						const parsed = readResult(await (await fetch("/dsh-market/agnes/generate", {
+							method: "POST",
+							headers: { "content-type": "application/json" },
+							body: JSON.stringify({
+								prompt,
+								size,
+								ratio,
+								...images.length > 0 ? { images } : {}
+							})
+						})).json());
+						if (parsed.ok !== true) {
+							setError(parsed.error ?? t("agnesFailed"));
+							setPhase("failed");
+							return;
+						}
+						setResult(parsed);
+						setPhase("done");
+					} catch (cause) {
+						setError(cause instanceof Error ? cause.message : String(cause));
+						setPhase("failed");
+					}
+				})();
+			}, [
+				imageUrl,
+				images.length,
+				isVideoMode,
+				keyframeUrls,
+				mode,
+				prompt,
+				ratio,
+				runVideo,
+				size,
+				t
+			]);
+			const imageSrc = result?.url ?? (result?.b64_json !== void 0 ? `data:image/png;base64,${result.b64_json}` : null);
+			const inputRow = images.map((dataUri, index) => (0, react.createElement)("div", {
+				className: Market_module_css_default.agnesThumb,
+				key: `${index}-${dataUri.slice(0, 40)}`
+			}, (0, react.createElement)("img", {
+				className: Market_module_css_default.agnesThumbImg,
+				src: dataUri,
+				alt: ""
+			}), (0, react.createElement)("button", {
+				type: "button",
+				className: Market_module_css_default.agnesThumbX,
+				title: t("agnesRemoveImage"),
+				onClick: () => {
+					setImages((current) => current.filter((_, i) => i !== index));
+				}
+			}, "×")));
+			const keyframeRows = keyframeUrls.map((value, index) => (0, react.createElement)("div", {
+				className: Market_module_css_default.agnesKeyframeRow,
+				key: index
+			}, (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.Input, {
+				className: Market_module_css_default.agnesUrlInput,
+				placeholder: t("agnesVideoKeyframePh"),
+				value,
+				disabled: busy,
+				onChange: (event) => {
+					setKeyframeUrls((current) => current.map((item, i) => i === index ? event.target.value : item));
+				}
+			}), keyframeUrls.length > MIN_KEYFRAMES ? (0, react.createElement)("button", {
+				type: "button",
+				className: Market_module_css_default.agnesThumbX,
+				title: t("agnesRemoveImage"),
+				onClick: () => {
+					setKeyframeUrls((current) => current.filter((_, i) => i !== index));
+				}
+			}, "×") : null));
+			const actionLabel = isVideoMode ? busy ? phase === "working" ? t("agnesVideoCreating") : t("agnesVideoGenerating") : t("agnesVideoGenerate") : busy ? t("agnesGenerating") : t("agnesGenerate");
+			return (0, react.createElement)("div", { className: Market_module_css_default.agnes }, (0, react.createElement)("div", { className: Market_module_css_default.agnesHead }, (0, react.createElement)("h2", { className: Market_module_css_default.agnesTitle }, t("agnesNav")), (0, react.createElement)("p", { className: Market_module_css_default.agnesSub }, t("agnesDesc"))), (0, react.createElement)("div", { className: Market_module_css_default.agnesCard }, (0, react.createElement)("div", { className: Market_module_css_default.agnesRow }, (0, react.createElement)("div", { className: Market_module_css_default.agnesLabelBox }, (0, react.createElement)("div", { className: Market_module_css_default.agnesLabel }, t("agnesKeyLabel")), (0, react.createElement)("div", { className: Market_module_css_default.agnesHint }, t("agnesKeyHint")), keyStatus !== null ? (0, react.createElement)("div", { className: Market_module_css_default.agnesKeyState }, keyStatus.configured ? (0, react.createElement)("span", { className: Market_module_css_default.agnesKeyOn }, t(keyStatus.source === "env" ? "agnesKeyStateEnv" : "agnesKeyStateSession")) : (0, react.createElement)("span", { className: Market_module_css_default.agnesKeyOff }, t("agnesKeyStateNone")), keyFlash !== null ? (0, react.createElement)("span", { className: Market_module_css_default.agnesKeyFlash }, keyFlash) : null) : null), (0, react.createElement)("div", { className: Market_module_css_default.agnesKeyActions }, (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.Input, {
+				type: "password",
+				className: Market_module_css_default.agnesKeyInput,
+				placeholder: t("agnesKeyPh"),
+				value: keyInput,
+				onChange: (event) => {
+					setKeyInput(event.target.value);
+				}
+			}), (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.Button, {
+				variant: "outline",
+				size: "sm",
+				disabled: keyInput.trim() === "" && keyStatus?.source !== "session",
+				onClick: onSaveKey
+			}, keyInput.trim() === "" ? t("agnesKeyClear") : t("agnesKeySave"))))), (0, react.createElement)("div", { className: Market_module_css_default.agnesCard }, (0, react.createElement)("div", { className: Market_module_css_default.agnesGroups }, (0, react.createElement)("div", { className: Market_module_css_default.agnesGroup }, (0, react.createElement)("span", { className: Market_module_css_default.agnesGroupLabel }, t("agnesModeGroupImage")), (0, react.createElement)("div", { className: Market_module_css_default.agnesModes }, IMAGE_MODES.map((id) => (0, react.createElement)("button", {
+				key: id,
+				type: "button",
+				className: mode === id ? `${Market_module_css_default.viewBtn} ${Market_module_css_default.viewOn}` : Market_module_css_default.viewBtn,
+				onClick: () => {
+					setMode(id);
+					setResult(null);
+					setVideoUrl(null);
+					setTask(null);
+					setError(null);
+					setPhase("idle");
+				}
+			}, t(id === "t2i" ? "agnesModeT2i" : id === "i2i" ? "agnesModeI2i" : "agnesModeMulti"))))), (0, react.createElement)("div", { className: Market_module_css_default.agnesGroup }, (0, react.createElement)("span", { className: Market_module_css_default.agnesGroupLabel }, t("agnesModeGroupVideo")), (0, react.createElement)("div", { className: Market_module_css_default.agnesModes }, VIDEO_MODES.map((id) => (0, react.createElement)("button", {
+				key: id,
+				type: "button",
+				className: mode === id ? `${Market_module_css_default.viewBtn} ${Market_module_css_default.viewOn}` : Market_module_css_default.viewBtn,
+				onClick: () => {
+					setMode(id);
+					setResult(null);
+					setVideoUrl(null);
+					setTask(null);
+					setError(null);
+					setPhase("idle");
+				}
+			}, t(id === "t2v" ? "agnesModeT2v" : id === "i2v" ? "agnesModeI2v" : "agnesModeKeyframes")))))), (0, react.createElement)("div", { className: Market_module_css_default.agnesHint }, t(MODE_HINTS[mode])), (0, react.createElement)("textarea", {
+				className: Market_module_css_default.agnesPrompt,
+				placeholder: t("agnesPromptPh"),
+				value: prompt,
+				disabled: busy,
+				rows: 3,
+				onChange: (event) => {
+					setPrompt(event.target.value);
+				}
+			}), mode === "i2i" || mode === "multi" ? (0, react.createElement)("div", { className: Market_module_css_default.agnesInputs }, (0, react.createElement)("div", { className: Market_module_css_default.agnesThumbs }, inputRow), images.length >= MAX_IMAGES ? null : (0, react.createElement)("div", { className: Market_module_css_default.agnesAddWrap }, (0, react.createElement)("input", {
+				ref: fileRef,
+				type: "file",
+				accept: "image/*",
+				multiple: true,
+				className: Market_module_css_default.hiddenFile,
+				onChange: onPickFiles
+			}), (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.Button, {
+				variant: "outline",
+				size: "sm",
+				disabled: busy,
+				onClick: () => {
+					fileRef.current?.click();
+				}
+			}, t("agnesAddImage")), (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, t("agnesImageMax").replace("{0}", String(MAX_IMAGES))))) : null, mode === "i2v" ? (0, react.createElement)("div", { className: Market_module_css_default.agnesInputs }, (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.Input, {
+				className: Market_module_css_default.agnesUrlInput,
+				placeholder: t("agnesVideoImageUrlPh"),
+				value: imageUrl,
+				disabled: busy,
+				onChange: (event) => {
+					setImageUrl(event.target.value);
+				}
+			}), (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, t("agnesVideoUrlHint"))) : null, mode === "keyframes" ? (0, react.createElement)("div", { className: Market_module_css_default.agnesInputs }, (0, react.createElement)("div", { className: Market_module_css_default.agnesKeyframes }, keyframeRows), keyframeUrls.length < MAX_KEYFRAMES ? (0, react.createElement)("div", { className: Market_module_css_default.agnesAddWrap }, (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.Button, {
+				variant: "outline",
+				size: "sm",
+				disabled: busy,
+				onClick: () => {
+					setKeyframeUrls((current) => [...current, ""]);
+				}
+			}, t("agnesVideoAddKeyframe")), (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, t("agnesVideoKeyframesMax").replace("{0}", String(MAX_KEYFRAMES)))) : null) : null, isVideoMode ? (0, react.createElement)("input", {
+				className: Market_module_css_default.agnesPrompt,
+				placeholder: t("agnesVideoNegativePh"),
+				value: negativePrompt,
+				disabled: busy,
+				onChange: (event) => {
+					setNegativePrompt(event.target.value);
+				}
+			}) : null, isVideoMode ? (0, react.createElement)("div", { className: Market_module_css_default.agnesParams }, (0, react.createElement)("label", { className: Market_module_css_default.agnesParam }, t("agnesVideoDuration"), (0, react.createElement)("select", {
+				className: Market_module_css_default.assignSelect,
+				value: duration,
+				disabled: busy,
+				onChange: (event) => {
+					setDuration(event.target.value);
+				}
+			}, DURATIONS.map((value) => (0, react.createElement)("option", {
+				key: value,
+				value
+			}, value)))), (0, react.createElement)("label", { className: Market_module_css_default.agnesParam }, t("agnesVideoResolution"), (0, react.createElement)("select", {
+				className: Market_module_css_default.assignSelect,
+				value: resolution,
+				disabled: busy,
+				onChange: (event) => {
+					setResolution(event.target.value);
+				}
+			}, VIDEO_RESOLUTIONS.map((value) => (0, react.createElement)("option", {
+				key: value,
+				value
+			}, value)))), (0, react.createElement)("label", { className: Market_module_css_default.agnesParam }, t("agnesRatio"), (0, react.createElement)("select", {
+				className: Market_module_css_default.assignSelect,
+				value: videoRatio,
+				disabled: busy,
+				onChange: (event) => {
+					setVideoRatio(event.target.value);
+				}
+			}, VIDEO_RATIOS.map((value) => (0, react.createElement)("option", {
+				key: value,
+				value
+			}, value)))), (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, t("agnesVideoSizeHint")), (0, react.createElement)("div", { className: Market_module_css_default.grow }), (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.Button, {
+				variant: "primary",
+				size: "md",
+				disabled: busy || prompt.trim() === "" || keyStatus?.configured !== true,
+				icon: busy ? (0, react.createElement)("span", { className: Market_module_css_default.spin }, (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.IconLoadingOutline16, { size: 16 })) : void 0,
+				onClick: onGenerate
+			}, actionLabel)) : (0, react.createElement)("div", { className: Market_module_css_default.agnesParams }, (0, react.createElement)("label", { className: Market_module_css_default.agnesParam }, t("agnesSize"), (0, react.createElement)("select", {
+				className: Market_module_css_default.assignSelect,
+				value: size,
+				disabled: busy,
+				onChange: (event) => {
+					setSize(event.target.value);
+				}
+			}, SIZES.map((value) => (0, react.createElement)("option", {
+				key: value,
+				value
+			}, value)))), (0, react.createElement)("label", { className: Market_module_css_default.agnesParam }, t("agnesRatio"), (0, react.createElement)("select", {
+				className: Market_module_css_default.assignSelect,
+				value: ratio,
+				disabled: busy,
+				onChange: (event) => {
+					setRatio(event.target.value);
+				}
+			}, RATIOS.map((value) => (0, react.createElement)("option", {
+				key: value,
+				value
+			}, value)))), (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, t("agnesSizeHint")), (0, react.createElement)("div", { className: Market_module_css_default.grow }), (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.Button, {
+				variant: "primary",
+				size: "md",
+				disabled: busy || prompt.trim() === "" || keyStatus?.configured !== true,
+				icon: busy ? (0, react.createElement)("span", { className: Market_module_css_default.spin }, (0, react.createElement)(_deepseek_ai_dsh_client_ui_primitives.IconLoadingOutline16, { size: 16 })) : void 0,
+				onClick: onGenerate
+			}, actionLabel)), busy && !isVideoMode ? (0, react.createElement)("div", { className: Market_module_css_default.agnesHint }, t("agnesGeneratingHint")) : null, phase === "polling" ? (0, react.createElement)("div", { className: Market_module_css_default.agnesPoll }, (0, react.createElement)("div", { className: Market_module_css_default.agnesProgress }, (0, react.createElement)("div", {
+				className: Market_module_css_default.agnesProgressBar,
+				style: { width: `${progress}%` }
+			})), (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, t("agnesVideoPolling").replace("{0}", String(progress))), task?.size !== null && task?.size !== void 0 ? (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, `${task.size}${task.seconds !== null ? ` · ${task.seconds}s` : ""}`) : null) : null, error !== null ? (0, react.createElement)("div", { className: Market_module_css_default.err }, error) : null), imageSrc !== null && phase === "done" ? (0, react.createElement)("div", { className: Market_module_css_default.agnesCard }, (0, react.createElement)("img", {
+				className: Market_module_css_default.agnesResult,
+				src: imageSrc,
+				alt: ""
+			}), (0, react.createElement)("div", { className: Market_module_css_default.agnesResultBar }, result?.url !== void 0 ? (0, react.createElement)("a", {
+				className: Market_module_css_default.src,
+				href: result.url,
+				target: "_blank",
+				rel: "noopener noreferrer"
+			}, t("agnesOpenOriginal")) : null, result?.b64_json !== void 0 ? (0, react.createElement)("a", {
+				className: Market_module_css_default.src,
+				href: `data:image/png;base64,${result.b64_json}`,
+				download: `agnes-image-${Date.now()}.png`
+			}, t("agnesDownload")) : null, result?.source !== void 0 ? (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, t(result.source === "env" ? "agnesKeyStateEnv" : "agnesKeyStateSession")) : null)) : null, videoUrl !== null && phase === "done" ? (0, react.createElement)("div", { className: Market_module_css_default.agnesCard }, (0, react.createElement)("video", {
+				className: Market_module_css_default.agnesResultVideo,
+				src: videoUrl,
+				controls: true
+			}), (0, react.createElement)("div", { className: Market_module_css_default.agnesResultBar }, (0, react.createElement)("a", {
+				className: Market_module_css_default.src,
+				href: videoUrl,
+				target: "_blank",
+				rel: "noopener noreferrer"
+			}, t("agnesVideoOpen")), (0, react.createElement)("a", {
+				className: Market_module_css_default.src,
+				href: videoUrl,
+				download: `agnes-video-${Date.now()}.mp4`
+			}, t("agnesVideoDownload")), task?.size !== null && task?.size !== void 0 ? (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, `${task.size}${task.seconds !== null ? ` · ${task.seconds}s` : ""}`) : null, videoSource !== void 0 ? (0, react.createElement)("span", { className: Market_module_css_default.agnesHint }, t(videoSource === "env" ? "agnesKeyStateEnv" : "agnesKeyStateSession")) : null)) : null);
+		}
 		//#endregion
 		//#region src/client/market-data.ts
 		function groupSwitchState(members, disabled) {
@@ -1051,185 +1979,6 @@ window.__ModuleLoader__.load({ id: "dshmarket", factory: (require) => {
 				onDone: () => setNames([])
 			});
 		}
-		//#endregion
-		//#region \0dsh-css:src/client/Market.module.css.mjs
-		const css = ".SOz1_a_root{min-width:0;height:100%;color:var(--dsw-alias-label-primary,#1f2328);flex-direction:column;display:flex;position:relative}.SOz1_a_head{flex-direction:column;gap:12px;padding:4px 4px 12px;display:flex}.SOz1_a_title{margin:0;font-size:16px;font-weight:500;line-height:24px}.SOz1_a_sub{color:var(--dsw-alias-label-tertiary,#8b93a1);align-items:center;gap:8px;margin:0;font-size:14px;line-height:22px;display:flex}.SOz1_a_tabs{border-bottom:1px solid var(--dsw-alias-border-l2,#e5e7eb);align-items:flex-end;gap:2px;display:flex}.SOz1_a_tab{font:inherit;color:var(--dsw-alias-label-secondary,#6b7280);cursor:pointer;white-space:nowrap;background:0 0;border:none;border-bottom:2px solid #0000;padding:7px 12px;font-size:13px}.SOz1_a_tab.SOz1_a_on{color:var(--dsw-alias-brand-primary,#4f6ef7);border-bottom-color:var(--dsw-alias-brand-primary,#4f6ef7);font-weight:600}.SOz1_a_banner{background:var(--dsw-alias-bg-layer-2,#fdf3e3);border:1px solid var(--dsw-alias-border-l2,#f3e3c3);border-radius:8px;align-items:center;gap:8px;margin:0;padding:8px 12px;font-size:12px;display:flex}.SOz1_a_bannerIcon{color:var(--dsw-alias-label-secondary,#6b7280);flex-shrink:0}.SOz1_a_bannerHint{color:var(--dsw-alias-label-tertiary,#8b93a1);cursor:help;display:inline-flex}.SOz1_a_body{flex:1;padding:12px 4px 24px;overflow-x:hidden;overflow-y:auto}.SOz1_a_cats{z-index:5;background:var(--dsw-alias-bg-layer-2,#f7f8fa);margin:0 -4px 2px;padding:12px 4px 4px;position:sticky;top:-1px}.SOz1_a_cats:before{content:\"\";background:inherit;pointer-events:none;height:14px;position:absolute;bottom:100%;left:0;right:0}.SOz1_a_catsRow{align-items:flex-start;gap:8px;display:flex;position:relative}.SOz1_a_star{color:var(--dsw-alias-label-secondary,#9ca3af);font-size:11px}.SOz1_a_top{z-index:20;display:inline-flex;position:absolute;bottom:18px;right:18px}.SOz1_a_topBtn{border-radius:99px;width:38px;height:38px;padding:0}.SOz1_a_tag{border:1px solid var(--dsw-alias-border-l3,#d9dde3);color:var(--dsw-alias-label-secondary,#6b7280);border-radius:4px;flex-shrink:0;padding:1px 6px;font-size:11px;line-height:16px}.SOz1_a_okState{color:var(--dsw-alias-state-success-primary,#16a34a);white-space:nowrap;font-size:12px;font-weight:600}.SOz1_a_catsWrap{flex-wrap:wrap;flex:1;align-items:center;gap:6px;min-width:0;display:flex}.SOz1_a_catsCollapsed{max-height:62px;overflow:hidden}.SOz1_a_catsToggle.SOz1_a_catsToggle{height:26px;min-height:26px;color:var(--dsw-alias-label-secondary,#6b7280);padding:0 6px}.SOz1_a_shots{-webkit-overflow-scrolling:touch;scrollbar-width:thin;gap:8px;margin:0 0 8px;padding:2px 0 6px;display:flex;overflow-x:auto}.SOz1_a_shot{object-fit:cover;border:1px solid var(--dsw-alias-border-default,#e5e7eb);background:var(--dsw-alias-bg-layer-2,#f3f4f6);border-radius:8px;flex:none;max-width:260px;height:150px}.SOz1_a_cmd{background:var(--dsw-alias-bg-layer-2,#f3f4f6);word-break:break-all;border-radius:6px;margin:8px 0 0;padding:8px 10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:18px}.SOz1_a_warnLine{color:var(--dsw-alias-state-warn-primary,#b45309);align-items:center;gap:4px;margin:0;font-size:12px;font-weight:600;line-height:18px;display:flex}.SOz1_a_modalNote{color:var(--dsw-alias-label-tertiary,#8b93a1);align-items:center;gap:4px;margin:12px 0 0;font-size:12px;line-height:18px;display:flex}.SOz1_a_grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;display:grid}.SOz1_a_swatches{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:8px;gap:0;height:34px;display:flex;overflow:hidden}.SOz1_a_themesGrid{margin-bottom:12px}.SOz1_a_swatches i{flex:1}.SOz1_a_card{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;flex-direction:column;gap:12px;padding:12px 14px;display:flex}.SOz1_a_row1{align-items:center;gap:10px;min-width:0;display:flex}.SOz1_a_srcBtn.SOz1_a_srcBtn{color:var(--dsw-alias-label-secondary,#9ca3af);flex-shrink:0;align-self:flex-start;font-weight:400}.SOz1_a_av{color:#fff;object-fit:cover;background:var(--dsw-alias-bg-layer-2,#f3f4f6);border-radius:50%;flex-shrink:0;place-items:center;width:16px;height:16px;font-size:9px;font-weight:700;display:grid}.SOz1_a_nm{text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:600;line-height:22px;overflow:hidden}.SOz1_a_byline{align-items:center;gap:6px;min-width:0;margin-top:2px;display:flex}.SOz1_a_owner{color:var(--dsw-alias-label-secondary,#9ca3af);font-size:11px}.SOz1_a_desc{color:var(--dsw-alias-label-tertiary,#8b93a1);min-height:36px;margin:0;font-size:12px;line-height:18px}.SOz1_a_foot{align-items:center;gap:8px;margin-top:auto;display:flex}.SOz1_a_grow{flex:1}.SOz1_a_titleRow{align-items:center;gap:10px;display:flex}.SOz1_a_version{color:var(--dsw-alias-label-tertiary,#8b93a1);font-variant-numeric:tabular-nums;flex-shrink:0;font-size:12px;line-height:20px}.SOz1_a_descTight{min-height:0}.SOz1_a_src{color:var(--dsw-alias-label-secondary,#9ca3af);font-size:11px;text-decoration:none}.SOz1_a_src:hover{color:var(--dsw-alias-brand-primary,#4f6ef7)}.SOz1_a_dot{vertical-align:2px;margin-left:5px}.SOz1_a_act{flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:11px;display:flex}.SOz1_a_actLive{color:var(--dsw-alias-state-success-primary,#16a34a);align-items:center;gap:4px;font-weight:600;display:inline-flex}.SOz1_a_actWarn{color:var(--dsw-alias-state-warn-primary,#b45309);align-items:center;gap:4px;font-weight:600;display:inline-flex}.SOz1_a_actBroken{color:var(--dsw-alias-state-error-primary,#dc2626);align-items:center;gap:4px;font-weight:600;display:inline-flex}.SOz1_a_actWhy{color:var(--dsw-alias-label-secondary,#6b7280);margin-top:2px}.SOz1_a_loading{color:var(--dsw-alias-label-secondary,#9ca3af);flex-direction:column;align-items:center;gap:12px;padding:48px;font-size:13px;display:flex}.SOz1_a_spin{color:var(--dsw-alias-brand-primary,#4f6ef7);flex-shrink:0;animation:.8s linear infinite SOz1_a_sp;display:inline-flex}.SOz1_a_logoMark{color:var(--dsw-alias-brand-primary,#4f6ef7);flex-shrink:0;display:inline-flex}.SOz1_a_logoPlug{transform-box:fill-box;transform-origin:50%;animation:1.5s cubic-bezier(.4,0,.2,1) infinite SOz1_a_dshmPlug}@keyframes SOz1_a_dshmPlug{0%,12%{transform:rotate(9deg)}45%,62%{transform:translate(-1.28px,1.27px)rotate(0)}95%,to{transform:rotate(9deg)}}@media (prefers-reduced-motion:reduce){.SOz1_a_logoPlug,.SOz1_a_spin{animation:1.5s ease-in-out infinite SOz1_a_dshmPlugFade}}@keyframes SOz1_a_dshmPlugFade{0%,to{opacity:1}50%{opacity:.35}}@keyframes SOz1_a_sp{to{transform:rotate(360deg)}}.SOz1_a_progress{background:var(--dsw-alias-bg-layer-2,#f3f4f6);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);color:var(--dsw-alias-label-secondary,#6b7280);border-radius:8px;flex-wrap:wrap;align-items:center;gap:9px;margin:0;padding:8px 12px;font-size:12px;display:flex}.SOz1_a_bar{background:var(--dsw-alias-border-l1,#e5e7eb);border-radius:99px;width:100%;height:4px;overflow:hidden}.SOz1_a_barFill{background:var(--dsw-alias-brand-primary,#4f6ef7);border-radius:99px;height:100%;transition:width .6s}.SOz1_a_barWave{width:30%;animation:1.2s ease-in-out infinite SOz1_a_dshmSlide}@keyframes SOz1_a_dshmSlide{0%{margin-left:-30%}to{margin-left:100%}}.SOz1_a_irow .SOz1_a_progress{margin-top:8px}.SOz1_a_progress code{text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:11px;overflow:hidden}.SOz1_a_empty{color:var(--dsw-alias-label-secondary,#9ca3af);text-align:center;padding:32px;font-size:13px}.SOz1_a_err{color:var(--dsw-alias-state-error-primary,#dc2626);white-space:pre-wrap;word-break:break-all;margin:8px 0;font-size:12px}.SOz1_a_irow{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;align-items:center;gap:10px;margin-bottom:8px;padding:12px 14px;display:flex}.SOz1_a_irowMissing{filter:grayscale();opacity:.5}.SOz1_a_irow>.SOz1_a_src,.SOz1_a_irow>.SOz1_a_owner,.SOz1_a_irow button{white-space:nowrap;flex-shrink:0}.SOz1_a_tabSearchRow{padding:0 4px 10px;display:flex}.SOz1_a_tabSearch{width:260px}.SOz1_a_spec{color:var(--dsw-alias-label-secondary,#9ca3af);overflow-wrap:anywhere;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:11px}.SOz1_a_specTag{white-space:nowrap;border-radius:4px;flex-shrink:0;align-items:center;height:16px;padding:0 5px;font-size:10px;font-weight:600;display:inline-flex}.SOz1_a_specTagGit{color:#0b7285;background:#12a3c41f}.SOz1_a_specTagFile{color:#b07d1b;background:#f0b42924}.SOz1_a_backupCheckList .SOz1_a_grow{white-space:nowrap;text-overflow:ellipsis;flex:70%;min-width:0;overflow:hidden}.SOz1_a_backupCheckList .SOz1_a_spec{text-align:right;white-space:nowrap;text-overflow:ellipsis;flex:0 30%;max-width:30%;overflow:hidden}.SOz1_a_staleAction{margin-top:8px}.SOz1_a_pct{color:var(--dsw-alias-label-secondary,#6b7280);flex-shrink:0;font-size:11px;font-weight:600}.SOz1_a_pager{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 4px;display:flex}.SOz1_a_pagerPages{flex-wrap:wrap;flex:1;justify-content:center;align-items:center;gap:6px;min-width:0;display:flex}.SOz1_a_pageEllipsis{color:var(--dsw-alias-label-secondary,#9ca3af);padding:0 2px;font-size:12px}.SOz1_a_pageInfo{color:var(--dsw-alias-label-secondary,#6b7280);white-space:nowrap;font-size:12px}.SOz1_a_depBadge{border:1px solid var(--dsw-alias-state-warn-primary,#b45309);color:var(--dsw-alias-state-warn-primary,#b45309);white-space:nowrap;border-radius:4px;flex-shrink:0;margin-left:6px;padding:1px 6px;font-size:11px;font-weight:600;line-height:16px}.SOz1_a_deprecate{color:var(--dsw-alias-state-warn-primary,#b45309);background:var(--dsw-alias-bg-layer-2,#fdf3e3);border:1px solid var(--dsw-alias-border-l2,#f3e3c3);border-radius:8px;margin:0;padding:8px 10px;font-size:12px;line-height:18px}.SOz1_a_deprecate a{color:var(--dsw-alias-state-warn-primary,#b45309);text-decoration:underline}.SOz1_a_deprecate .SOz1_a_src{margin-left:8px}.SOz1_a_depLine{flex-wrap:wrap;align-items:center;gap:8px;display:flex}.SOz1_a_switch{border:1px solid var(--dsw-alias-border-l2,#d9dde3);background:var(--dsw-alias-bg-layer-2,#e5e7eb);cursor:pointer;border-radius:99px;flex-shrink:0;width:38px;height:22px;padding:0;transition:background .15s,border-color .15s;position:relative}.SOz1_a_switchOn{background:var(--dsw-alias-state-success-primary,#16a34a);border-color:var(--dsw-alias-state-success-primary,#16a34a)}.SOz1_a_switchMixed{background:var(--dsw-alias-state-warn-primary,#b45309);border-color:var(--dsw-alias-state-warn-primary,#b45309)}.SOz1_a_switchKnob{background:#fff;border-radius:99px;width:16px;height:16px;transition:left .15s;position:absolute;top:2px;left:2px;box-shadow:0 1px 2px #00000040}.SOz1_a_switchOn .SOz1_a_switchKnob,.SOz1_a_switchMixed .SOz1_a_switchKnob{left:18px}.SOz1_a_switch:disabled{opacity:.5;cursor:default}.SOz1_a_viewBar{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:8px;align-items:center;gap:2px;width:fit-content;margin-bottom:12px;padding:2px;display:flex}.SOz1_a_viewBtn{font:inherit;color:var(--dsw-alias-label-secondary,#6b7280);cursor:pointer;white-space:nowrap;background:0 0;border:none;border-radius:6px;padding:4px 10px;font-size:12px;line-height:18px}.SOz1_a_viewBtn:hover{color:var(--dsw-alias-brand-primary,#4f6ef7)}.SOz1_a_viewOn{background:var(--dsw-alias-bg-layer-2,#eef0f4);color:var(--dsw-alias-label-primary,#1f2328);font-weight:600}.SOz1_a_groupRow{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;margin-bottom:10px;padding:12px 14px}.SOz1_a_groupHead{align-items:center;gap:10px;min-width:0;display:flex}.SOz1_a_groupName{text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;line-height:20px;overflow:hidden}.SOz1_a_groupActions{flex-shrink:0;align-items:center;gap:6px;display:flex}.SOz1_a_groupMembers{flex-direction:column;gap:6px;margin-top:10px;display:flex}.SOz1_a_groupMember{background:var(--dsw-alias-bg-layer-2,#f7f8fa);border-radius:8px;align-items:center;gap:8px;padding:6px 8px;font-size:12px;line-height:18px;display:flex}.SOz1_a_groupMember .SOz1_a_nm{flex:1;min-width:0;font-size:12px}.SOz1_a_groupAddPanel{border-top:1px dashed var(--dsw-alias-border-l2,#e5e7eb);flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;display:flex}.SOz1_a_groupCreate{align-items:center;gap:8px;margin-bottom:10px;display:flex}.SOz1_a_inlineInput{flex:1;min-width:120px}.SOz1_a_assignRow{flex-wrap:wrap;align-items:center;gap:8px;display:flex}.SOz1_a_assignSelect{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);background:var(--dsw-alias-bg-layer-1,#fff);color:var(--dsw-alias-label-primary,#1f2328);font:inherit;border-radius:6px;padding:3px 6px;font-size:12px;line-height:18px}.SOz1_a_groupHint{color:var(--dsw-alias-label-tertiary,#8b93a1);font-size:11px}.SOz1_a_sectAction{color:var(--dsw-alias-label-secondary,#6b7280);align-items:center;gap:8px;margin:14px 2px 8px;font-size:12px;font-weight:600;display:flex}.SOz1_a_backupGrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;display:grid}.SOz1_a_backupCard{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;flex-direction:column;gap:10px;padding:16px;display:flex}.SOz1_a_backupCard h3{margin:0;font-size:14px}.SOz1_a_backupCard p{color:var(--dsw-alias-label-secondary,#6b7280);margin:0;font-size:12px;line-height:18px}.SOz1_a_backupActions{flex-wrap:wrap;gap:8px;display:flex;position:relative}.SOz1_a_hiddenFile{opacity:0;pointer-events:none;width:1px;height:1px;position:absolute}.SOz1_a_backupInput{box-sizing:border-box;width:100%}.SOz1_a_backupCheck{cursor:pointer;align-items:center;gap:6px;font-size:12px;display:flex}.SOz1_a_backupWarn{margin:0;font-size:12px;line-height:18px;color:var(--dsw-alias-state-warn-primary,#b45309)!important}.SOz1_a_backupMessage{color:var(--dsw-alias-label-secondary,#6b7280);grid-column:1/-1;font-size:12px}.SOz1_a_backupCheckList{flex-direction:column;gap:6px;max-height:260px;margin:10px 0 4px;padding-right:4px;display:flex;overflow-y:auto}.SOz1_a_backupCheckList .SOz1_a_backupCheck{justify-content:space-between;gap:8px}.SOz1_a_diagPage{flex-direction:column;gap:12px;height:100%;min-height:0;display:flex;overflow-y:auto}.SOz1_a_diagSummary{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 14px;font-size:12px;display:flex}.SOz1_a_diagSummaryItem{color:var(--dsw-alias-label-secondary,#6b7280);white-space:nowrap;align-items:center;gap:6px;display:inline-flex}.SOz1_a_diagSummaryMeta{color:var(--dsw-alias-label-tertiary,#9ca3af);text-overflow:ellipsis;white-space:nowrap;max-width:320px;font-family:ui-monospace,Menlo,monospace;font-size:11px;overflow:hidden}.SOz1_a_diagSection{background:var(--dsw-alias-bg-layer-1,#fff);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:12px;flex-direction:column;gap:8px;padding:12px 14px;display:flex}.SOz1_a_diagSection h3{color:var(--dsw-alias-label-primary,#1f2328);margin:0;font-size:13px;font-weight:600}.SOz1_a_diagCount{color:var(--dsw-alias-label-tertiary,#9ca3af);font-size:11px;font-weight:400}.SOz1_a_diagEmpty{color:var(--dsw-alias-label-secondary,#9ca3af);padding:8px 0;font-size:12px}.SOz1_a_diagBundle{border-top:1px solid var(--dsw-alias-border-l2,#f0f1f3);flex-direction:column;gap:6px;padding-top:8px;display:flex}.SOz1_a_diagBundle:first-of-type{border-top:none;padding-top:0}.SOz1_a_diagRow{flex-wrap:wrap;align-items:center;gap:8px;min-width:0;font-size:12px;line-height:18px;display:flex}.SOz1_a_diagMeta{align-items:baseline;gap:8px;min-width:0;font-size:12px;display:flex}.SOz1_a_diagKey{color:var(--dsw-alias-label-tertiary,#9ca3af);flex-shrink:0;min-width:64px;font-size:11px}.SOz1_a_diagVal{color:var(--dsw-alias-label-primary,#1f2328);overflow-wrap:anywhere;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:500}.SOz1_a_diagIndex{background:var(--dsw-alias-bg-layer-2,#f3f4f6);min-width:18px;height:18px;color:var(--dsw-alias-label-secondary,#6b7280);border-radius:9px;flex-shrink:0;justify-content:center;align-items:center;font-size:11px;font-weight:600;display:inline-flex}.SOz1_a_diagArrow{color:var(--dsw-alias-label-tertiary,#9ca3af);flex-shrink:0;font-size:12px}.SOz1_a_diagBadgeOfficial{background:var(--dsw-alias-brand-primary,#4f6ef7);color:#fff;border-radius:9px;flex-shrink:0;align-items:center;height:18px;padding:0 8px;font-size:11px;font-weight:600;display:inline-flex}.SOz1_a_diagBadgeCommunity{background:var(--dsw-alias-bg-layer-2,#f3f4f6);height:18px;color:var(--dsw-alias-label-secondary,#6b7280);border-radius:9px;flex-shrink:0;align-items:center;padding:0 8px;font-size:11px;display:inline-flex}.SOz1_a_diagBadgeShadow{background:var(--dsw-alias-state-error-primary,#dc2626);color:#fff;border-radius:9px;flex-shrink:0;align-items:center;height:18px;padding:0 8px;font-size:11px;font-weight:600;display:inline-flex}.SOz1_a_diagList{flex-direction:column;gap:6px;display:flex}.SOz1_a_sectionOverview{color:var(--dsw-alias-label-tertiary,#8b93a1);text-overflow:ellipsis;white-space:nowrap;max-width:100%;padding:2px 0 6px;font-size:12px;line-height:18px;overflow:hidden}.SOz1_a_diagAlert{color:var(--dsw-alias-state-warn-primary,#b45309)}.SOz1_a_ovRow{background:var(--dsw-alias-bg-layer-2,#f7f8fa);border-radius:8px;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;padding:6px 10px;font-size:12px;line-height:18px;display:flex}.SOz1_a_ovArrow{color:var(--dsw-alias-label-tertiary,#9ca3af);flex-shrink:0;font-size:12px}.SOz1_a_ovByTag{background:var(--dsw-alias-brand-primary,#4f6ef7);color:#fff;text-overflow:ellipsis;white-space:nowrap;border-radius:9px;flex-shrink:0;align-items:center;max-width:260px;height:18px;padding:0 8px;font-size:11px;font-weight:600;display:inline-flex;overflow:hidden}.SOz1_a_ovFrom{color:var(--dsw-alias-label-secondary,#6b7280);text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:12px;overflow:hidden}.SOz1_a_orphRow{background:var(--dsw-alias-bg-layer-2,#f7f8fa);border-radius:8px;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;padding:6px 10px;font-size:12px;line-height:18px;display:flex}.SOz1_a_orphBadge{background:var(--dsw-alias-state-warn-primary,#b45309);color:#fff;white-space:nowrap;border-radius:9px;flex-shrink:0;align-items:center;height:18px;padding:0 8px;font-size:11px;font-weight:600;display:inline-flex}.SOz1_a_dragHandle{width:20px;height:20px;color:var(--dsw-alias-label-tertiary,#9ca3af);cursor:grab;-webkit-user-select:none;user-select:none;flex-shrink:0;justify-content:center;align-items:center;font-size:12px;line-height:20px;display:inline-flex}.SOz1_a_dragOver{outline:2px dashed var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px;background:var(--dsw-alias-bg-layer-2,#f0f2f8);border-radius:8px}.SOz1_a_dragging{opacity:.45;background:var(--dsw-alias-bg-layer-2,#f3f4f6)}.SOz1_a_collapseHead{font:inherit;color:var(--dsw-alias-label-primary,#1f2328);cursor:pointer;text-align:left;background:0 0;border:none;align-items:center;gap:8px;width:100%;padding:0;font-size:13px;font-weight:600;display:flex}.SOz1_a_collapseIcon{color:var(--dsw-alias-label-secondary,#6b7280);flex-shrink:0;display:inline-flex}.SOz1_a_collapseTitle{flex:1;min-width:0}.SOz1_a_collapseBody{border-top:1px solid var(--dsw-alias-border-l2,#f0f1f3);overflow-wrap:anywhere;flex-direction:column;gap:10px;min-width:0;margin-top:8px;padding-top:10px;display:flex}.SOz1_a_panelNote{color:var(--dsw-alias-label-secondary,#6b7280);margin:0;font-size:12px;line-height:18px}.SOz1_a_fixFallback{flex-direction:column;gap:6px;margin:8px 0;display:flex}.SOz1_a_fixFallbackText{box-sizing:border-box;width:100%;color:var(--dsw-alias-label-primary,#1f2328);background:var(--dsw-alias-bg-layer-2,#f3f4f6);border:1px solid var(--dsw-alias-border-l2,#e5e7eb);resize:vertical;white-space:pre-wrap;word-break:break-all;border-radius:6px;padding:8px 10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:16px}.SOz1_a_setCard{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);background:var(--dsw-alias-bg-layer-3,#fff);border-radius:12px;list-style:none;transition:border-color .16s,background .16s}.SOz1_a_setCard:hover{border-color:var(--dsw-alias-label-dimmed,#c8ccd4)}.SOz1_a_setCardOpen{background:var(--dsw-alias-bg-layer-2,#f7f8fa);border-color:var(--dsw-alias-label-dimmed,#c8ccd4)}.SOz1_a_setHeader{-webkit-appearance:none;appearance:none;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;background:0 0;border:0;border-radius:12px;align-items:center;gap:12px;padding:14px 16px;display:flex}.SOz1_a_setHeader:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:-2px}.SOz1_a_setHeadText{flex-direction:column;flex:1;gap:4px;min-width:0;display:flex}.SOz1_a_setName{color:var(--dsw-alias-label-primary,#1f2328);font-size:15px;font-weight:600;line-height:1.4}.SOz1_a_setDesc{color:var(--dsw-alias-label-tertiary,#8b93a1);font-size:13px;line-height:1.5}.SOz1_a_setChevron{color:var(--dsw-alias-label-tertiary,#8b93a1);flex:none;transition:transform .16s;display:inline-flex}.SOz1_a_setChevronOpen{transform:rotate(180deg)}.SOz1_a_setBody{border-top:1px solid var(--dsw-alias-border-l2,#e5e7eb);margin:0 16px;padding-bottom:8px}.SOz1_a_setRow{align-items:center;gap:12px;padding:12px 0;display:flex}.SOz1_a_setRow+.SOz1_a_setRow{border-top:1px solid var(--dsw-alias-border-l2,#e5e7eb)}.SOz1_a_setLabelBox{flex-direction:column;flex:1;gap:3px;min-width:0;display:flex}.SOz1_a_setLabel{font-size:13px;line-height:20px}.SOz1_a_setHint{color:var(--dsw-alias-label-tertiary,#8b93a1);font-size:12px;line-height:18px}.SOz1_a_setConfirm{border-top:1px solid var(--dsw-alias-border-l2,#e5e7eb);flex-direction:column;gap:8px;padding:12px 0 4px;display:flex}.SOz1_a_setCheck{cursor:pointer;align-items:center;gap:8px;font-size:12px;line-height:18px;display:flex}.SOz1_a_setActions{border-top:1px solid var(--dsw-alias-border-l2,#e5e7eb);justify-content:flex-end;align-items:center;gap:8px;padding:12px 0 4px;display:flex}.SOz1_a_setDanger{color:var(--dsw-alias-state-error-primary,#dc2626)}.SOz1_a_setSeg{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:8px;flex-shrink:0;gap:2px;padding:2px;display:inline-flex}.SOz1_a_setSegBtn{font:inherit;color:var(--dsw-alias-label-secondary,#6b7280);cursor:pointer;background:0 0;border:none;border-radius:6px;padding:3px 10px;font-size:12px;line-height:18px}.SOz1_a_setSegBtn:disabled{cursor:default;opacity:.5}.SOz1_a_setSegOn{background:var(--dsw-alias-bg-layer-2,#eef0f4);color:var(--dsw-alias-label-primary,#1f2328);font-weight:600}.SOz1_a_setBetaTag{background:var(--dsw-alias-bg-module-platform,#eef0f4);color:var(--dsw-alias-label-secondary,#6b7280);border-radius:9px;margin-left:6px;padding:0 6px;font-size:11px;font-weight:600;line-height:17px}";
-		const tagId = "dshmarket/Market.module.css";
-		if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId) + "]") === null) {
-			const tag = document.createElement("style");
-			tag.dataset.plugin = "dshmarket";
-			tag.dataset.pluginCss = tagId;
-			tag.textContent = css;
-			document.head.appendChild(tag);
-		}
-		var Market_module_css_default = {
-			"act": "SOz1_a_act",
-			"actBroken": "SOz1_a_actBroken",
-			"actLive": "SOz1_a_actLive",
-			"actWarn": "SOz1_a_actWarn",
-			"actWhy": "SOz1_a_actWhy",
-			"assignRow": "SOz1_a_assignRow",
-			"assignSelect": "SOz1_a_assignSelect",
-			"av": "SOz1_a_av",
-			"backupActions": "SOz1_a_backupActions",
-			"backupCard": "SOz1_a_backupCard",
-			"backupCheck": "SOz1_a_backupCheck",
-			"backupCheckList": "SOz1_a_backupCheckList",
-			"backupGrid": "SOz1_a_backupGrid",
-			"backupInput": "SOz1_a_backupInput",
-			"backupMessage": "SOz1_a_backupMessage",
-			"backupWarn": "SOz1_a_backupWarn",
-			"banner": "SOz1_a_banner",
-			"bannerHint": "SOz1_a_bannerHint",
-			"bannerIcon": "SOz1_a_bannerIcon",
-			"bar": "SOz1_a_bar",
-			"barFill": "SOz1_a_barFill",
-			"barWave": "SOz1_a_barWave",
-			"body": "SOz1_a_body",
-			"byline": "SOz1_a_byline",
-			"card": "SOz1_a_card",
-			"cats": "SOz1_a_cats",
-			"catsCollapsed": "SOz1_a_catsCollapsed",
-			"catsRow": "SOz1_a_catsRow",
-			"catsToggle": "SOz1_a_catsToggle",
-			"catsWrap": "SOz1_a_catsWrap",
-			"cmd": "SOz1_a_cmd",
-			"collapseBody": "SOz1_a_collapseBody",
-			"collapseHead": "SOz1_a_collapseHead",
-			"collapseIcon": "SOz1_a_collapseIcon",
-			"collapseTitle": "SOz1_a_collapseTitle",
-			"depBadge": "SOz1_a_depBadge",
-			"depLine": "SOz1_a_depLine",
-			"deprecate": "SOz1_a_deprecate",
-			"desc": "SOz1_a_desc",
-			"descTight": "SOz1_a_descTight",
-			"diagAlert": "SOz1_a_diagAlert",
-			"diagArrow": "SOz1_a_diagArrow",
-			"diagBadgeCommunity": "SOz1_a_diagBadgeCommunity",
-			"diagBadgeOfficial": "SOz1_a_diagBadgeOfficial",
-			"diagBadgeShadow": "SOz1_a_diagBadgeShadow",
-			"diagBundle": "SOz1_a_diagBundle",
-			"diagCount": "SOz1_a_diagCount",
-			"diagEmpty": "SOz1_a_diagEmpty",
-			"diagIndex": "SOz1_a_diagIndex",
-			"diagKey": "SOz1_a_diagKey",
-			"diagList": "SOz1_a_diagList",
-			"diagMeta": "SOz1_a_diagMeta",
-			"diagPage": "SOz1_a_diagPage",
-			"diagRow": "SOz1_a_diagRow",
-			"diagSection": "SOz1_a_diagSection",
-			"diagSummary": "SOz1_a_diagSummary",
-			"diagSummaryItem": "SOz1_a_diagSummaryItem",
-			"diagSummaryMeta": "SOz1_a_diagSummaryMeta",
-			"diagVal": "SOz1_a_diagVal",
-			"dot": "SOz1_a_dot",
-			"dragging": "SOz1_a_dragging",
-			"dragHandle": "SOz1_a_dragHandle",
-			"dragOver": "SOz1_a_dragOver",
-			"dshmPlug": "SOz1_a_dshmPlug",
-			"dshmPlugFade": "SOz1_a_dshmPlugFade",
-			"dshmSlide": "SOz1_a_dshmSlide",
-			"empty": "SOz1_a_empty",
-			"err": "SOz1_a_err",
-			"fixFallback": "SOz1_a_fixFallback",
-			"fixFallbackText": "SOz1_a_fixFallbackText",
-			"foot": "SOz1_a_foot",
-			"grid": "SOz1_a_grid",
-			"groupActions": "SOz1_a_groupActions",
-			"groupAddPanel": "SOz1_a_groupAddPanel",
-			"groupCreate": "SOz1_a_groupCreate",
-			"groupHead": "SOz1_a_groupHead",
-			"groupHint": "SOz1_a_groupHint",
-			"groupMember": "SOz1_a_groupMember",
-			"groupMembers": "SOz1_a_groupMembers",
-			"groupName": "SOz1_a_groupName",
-			"groupRow": "SOz1_a_groupRow",
-			"grow": "SOz1_a_grow",
-			"head": "SOz1_a_head",
-			"hiddenFile": "SOz1_a_hiddenFile",
-			"inlineInput": "SOz1_a_inlineInput",
-			"irow": "SOz1_a_irow",
-			"irowMissing": "SOz1_a_irowMissing",
-			"loading": "SOz1_a_loading",
-			"logoMark": "SOz1_a_logoMark",
-			"logoPlug": "SOz1_a_logoPlug",
-			"modalNote": "SOz1_a_modalNote",
-			"nm": "SOz1_a_nm",
-			"okState": "SOz1_a_okState",
-			"on": "SOz1_a_on",
-			"orphBadge": "SOz1_a_orphBadge",
-			"orphRow": "SOz1_a_orphRow",
-			"ovArrow": "SOz1_a_ovArrow",
-			"ovByTag": "SOz1_a_ovByTag",
-			"ovFrom": "SOz1_a_ovFrom",
-			"ovRow": "SOz1_a_ovRow",
-			"owner": "SOz1_a_owner",
-			"pageEllipsis": "SOz1_a_pageEllipsis",
-			"pageInfo": "SOz1_a_pageInfo",
-			"pager": "SOz1_a_pager",
-			"pagerPages": "SOz1_a_pagerPages",
-			"panelNote": "SOz1_a_panelNote",
-			"pct": "SOz1_a_pct",
-			"progress": "SOz1_a_progress",
-			"root": "SOz1_a_root",
-			"row1": "SOz1_a_row1",
-			"sectAction": "SOz1_a_sectAction",
-			"sectionOverview": "SOz1_a_sectionOverview",
-			"setActions": "SOz1_a_setActions",
-			"setBetaTag": "SOz1_a_setBetaTag",
-			"setBody": "SOz1_a_setBody",
-			"setCard": "SOz1_a_setCard",
-			"setCardOpen": "SOz1_a_setCardOpen",
-			"setCheck": "SOz1_a_setCheck",
-			"setChevron": "SOz1_a_setChevron",
-			"setChevronOpen": "SOz1_a_setChevronOpen",
-			"setConfirm": "SOz1_a_setConfirm",
-			"setDanger": "SOz1_a_setDanger",
-			"setDesc": "SOz1_a_setDesc",
-			"setHeader": "SOz1_a_setHeader",
-			"setHeadText": "SOz1_a_setHeadText",
-			"setHint": "SOz1_a_setHint",
-			"setLabel": "SOz1_a_setLabel",
-			"setLabelBox": "SOz1_a_setLabelBox",
-			"setName": "SOz1_a_setName",
-			"setRow": "SOz1_a_setRow",
-			"setSeg": "SOz1_a_setSeg",
-			"setSegBtn": "SOz1_a_setSegBtn",
-			"setSegOn": "SOz1_a_setSegOn",
-			"shot": "SOz1_a_shot",
-			"shots": "SOz1_a_shots",
-			"sp": "SOz1_a_sp",
-			"spec": "SOz1_a_spec",
-			"specTag": "SOz1_a_specTag",
-			"specTagFile": "SOz1_a_specTagFile",
-			"specTagGit": "SOz1_a_specTagGit",
-			"spin": "SOz1_a_spin",
-			"src": "SOz1_a_src",
-			"srcBtn": "SOz1_a_srcBtn",
-			"staleAction": "SOz1_a_staleAction",
-			"star": "SOz1_a_star",
-			"sub": "SOz1_a_sub",
-			"swatches": "SOz1_a_swatches",
-			"switch": "SOz1_a_switch",
-			"switchKnob": "SOz1_a_switchKnob",
-			"switchMixed": "SOz1_a_switchMixed",
-			"switchOn": "SOz1_a_switchOn",
-			"tab": "SOz1_a_tab",
-			"tabs": "SOz1_a_tabs",
-			"tabSearch": "SOz1_a_tabSearch",
-			"tabSearchRow": "SOz1_a_tabSearchRow",
-			"tag": "SOz1_a_tag",
-			"themesGrid": "SOz1_a_themesGrid",
-			"title": "SOz1_a_title",
-			"titleRow": "SOz1_a_titleRow",
-			"top": "SOz1_a_top",
-			"topBtn": "SOz1_a_topBtn",
-			"version": "SOz1_a_version",
-			"viewBar": "SOz1_a_viewBar",
-			"viewBtn": "SOz1_a_viewBtn",
-			"viewOn": "SOz1_a_viewOn",
-			"warnLine": "SOz1_a_warnLine"
-		};
 		//#endregion
 		//#region src/client/Diagnostics.tsx
 		/**
@@ -5796,6 +6545,14 @@ window.__ModuleLoader__.load({ id: "dshmarket", factory: (require) => {
 				if (typeof off === "function") retireSection = off;
 				return off;
 			});
+			ctx.slots.inject("settings.section", () => ctx.slots.register({
+				name: "settings.section",
+				id: "agnes",
+				order: 41,
+				label: () => t("agnesNav"),
+				locale: NS,
+				inject: () => ({ t })
+			}, () => (0, react.createElement)(AgnesSection, { t })));
 			ctx.inject(["settingsScope"], (scoped) => {
 				scoped.slots.inject("settings.plugin.item", () => scoped.slots.register({
 					name: "settings.plugin.item",

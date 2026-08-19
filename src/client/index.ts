@@ -8,6 +8,7 @@
 import { createElement as h } from 'react'
 import * as primitives from '@deepseek-ai/dsh-client-ui-primitives'
 import { en, zh } from './locales.ts'
+import { AgnesSection } from './AgnesSection.tsx'
 import { InstallToast } from './InstallToast.tsx'
 import { MarketSection } from './MarketSection.tsx'
 import { SettingsCard } from './SettingsCard.tsx'
@@ -122,6 +123,19 @@ export function apply(ctx: MarketClientContext): void {
     if (typeof off === 'function') retireSection = off as () => void
     return off
   })
+
+  // The Agnes AI tab (image generation today; video generation later rides
+  // the same /dsh-market/agnes/* door). A sibling of the market section
+  // rather than one of its internal tabs, so it gets its own row in the
+  // settings menu and its own room to grow.
+  ctx.slots.inject('settings.section', () => ctx.slots.register({
+    name: 'settings.section',
+    id: 'agnes',
+    order: 41,
+    label: () => t('agnesNav'),
+    locale: NS,
+    inject: () => ({ t }),
+  }, () => h(AgnesSection, { t })))
 
   // The settings card (dsh >= 0.1.0-rc.7). Registered through a NESTED
   // inject on purpose: naming settingsScope in the module-level `inject`

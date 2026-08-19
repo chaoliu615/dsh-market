@@ -63,7 +63,12 @@ let agent: EnvHttpProxyAgent | null = null
  */
 export async function marketFetch(
   url: string,
-  init?: { signal?: AbortSignal; headers?: Record<string, string> },
+  init?: {
+    method?: string
+    signal?: AbortSignal
+    headers?: Record<string, string>
+    body?: string
+  },
 ): Promise<Response> {
   if (configuredProxy() === null) return await fetch(url, init)
   agent ??= new EnvHttpProxyAgent()
